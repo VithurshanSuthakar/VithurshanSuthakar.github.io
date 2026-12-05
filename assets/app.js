@@ -205,6 +205,7 @@
       const map = document.getElementById('gt-map');
       if(!map) return;
       const CAT = {
+        thesis: { color:'#ffcc66', label:'Thesis missions' },
         station:{ color:'#81c6bc', label:'Station' },
         payload:{ color:'#eaf3ff', label:'Payload' },
         defunct:{ color:'#7e91a9', label:'Defunct' },
@@ -248,23 +249,22 @@
         (data.objects||[]).forEach(o=>{
           try{
             const rec = satellite.twoline2satrec(o.line1, o.line2);
-            if(rec.error) return;
+            if(rec.error || o.cat!=='thesis') return;
             objs.push({ ...o, rec });
           }catch(e){}
         });
         if(!objs.length){ fail('No propagatable elements in data file.'); return; }
 
-        // legend (only categories present)
+        const colors = {39265:'#ffcc66',39452:'#71dfff',39451:'#c3acff',39453:'#ff928f',39089:'#78edac'};
         const legend = document.getElementById('gt-legend');
-        const seen = [...new Set(objs.map(o=>o.cat))];
-        legend.innerHTML = seen.map(c=>{
-          const k = CAT[c]||CAT.payload;
-          return '<span><i style="background:'+k.color+'"></i>'+k.label+'</span>';
-        }).join('');
-
-        // build dot + label + hit-target per object
         objs.forEach(o=>{
-          const k = CAT[o.cat]||CAT.payload;
+          const k = {color:colors[o.id] || CAT.thesis.color};
+          o.color = k.color;
+          const entry = document.createElement('span');
+          const swatch = document.createElement('i');
+          swatch.style.background = o.color;
+          entry.append(swatch, o.name);
+          legend.appendChild(entry);
           o.dot = document.createElementNS(NS,'circle');
           o.dot.setAttribute('r','4.5'); o.dot.setAttribute('fill',k.color);
           o.dot.setAttribute('stroke','#1f2c44'); o.dot.setAttribute('stroke-width','1.5');
@@ -290,8 +290,15 @@
           };
         }
 
+        const picker = document.getElementById('gt-select');
+        if(picker){
+          objs.forEach(o=>picker.add(new Option(o.name, String(o.id))));
+          picker.addEventListener('change', ()=>select(objs.find(o=>String(o.id)===picker.value)));
+          document.getElementById('gt-controls').hidden = false;
+        }
         let sel = null;
         function select(o){
+          if(picker) picker.value = String(o.id);
           sel = o;
           drawTrack();
           paintInfo();
@@ -300,22 +307,30 @@
         function drawTrack(){
           trackG.innerHTML = '';
           if(!sel) return;
-          const k = CAT[sel.cat]||CAT.payload;
           const now = Date.now();
+          objs.filter(o=>o!==sel).forEach(o=>drawPath(o, now));
+          drawPath(sel, now);
+        }
+
+        function drawPath(o, now){
           let seg = [];
           const flush = ()=>{
             if(seg.length>1){
               const p = document.createElementNS(NS,'polyline');
               p.setAttribute('points', seg.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '));
-              p.setAttribute('stroke', k.color); p.setAttribute('stroke-width','1.3');
-              p.setAttribute('opacity','.75');
+              p.setAttribute('data-satellite', o.id);
+              p.setAttribute('stroke', o.color);
+              p.setAttribute('vector-effect','non-scaling-stroke');
+              p.setAttribute('stroke-width', o===sel ? '2' : '1.3');
+              p.setAttribute('stroke-dasharray', o===sel ? 'none' : '5 3');
+              p.setAttribute('stroke-dashoffset', o.id===39453 ? '4' : '0');
               trackG.appendChild(p);
             }
             seg = [];
           };
           let prevLon = null;
           for(let m=-50; m<=50; m+=2){
-            const g = geo(sel, new Date(now + m*60000));
+            const g = geo(o, new Date(now + m*60000));
             if(!g){ flush(); continue; }
             if(prevLon!==null && Math.abs(g.lon-prevLon)>180) flush(); // dateline
             seg.push(proj(g.lon, g.lat)); prevLon = g.lon;
@@ -327,7 +342,7 @@
           if(!sel){ return; }
           const g = geo(sel, new Date());
           if(!g) return;
-          const k = CAT[sel.cat]||CAT.payload;
+          const k = {color:sel.color, label:"Thesis mission"};
           const ageDays = ((Date.now()/86400000 + 2440587.5) - sel.rec.jdsatepoch).toFixed(1);
           info.innerHTML =
             '<span class="nm">'+sel.name+'</span>' +

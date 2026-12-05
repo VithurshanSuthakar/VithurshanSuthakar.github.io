@@ -62,7 +62,7 @@ The "orbital environment" strip reads from `data/spacetrack.json`, refreshed dai
 
 Section II renders three in-browser demonstrations:
 
-- **Live ground tracks** — `data/tles.json` (refreshed daily by the same workflow, from CelesTrak) propagated client-side with SGP4 via a vendored copy of [satellite.js](https://github.com/shashwatak/satellite-js) v5 (`assets/vendor/satellite.min.js`, MIT). The seed file ships with stations/payloads; the first workflow run adds ENVISAT, a Starlink, Fengyun-1C and Cosmos-2251 debris pieces, and an SL-16 rocket body. To change the object set, edit `TARGETS` in `scripts/fetch_tles.py`.
+- **Live ground tracks** — `data/tles.json` (refreshed daily by the same workflow, from CelesTrak) propagated client-side with SGP4 via a vendored copy of [satellite.js](https://github.com/shashwatak/satellite-js) v5 (`assets/vendor/satellite.min.js`, MIT). The map shows CASSIOPE, Swarm A, B and C, and NEOSSat. To change the object set, edit `TARGETS` in `scripts/fetch_tles.py`.
 - **Streak-detection demo** — pure canvas simulation, no data dependencies.
 - **Population timeline** — approximate historical counts hard-coded in `index.html` (search `POPULATION TIMELINE`); update the 2026 endpoint if the scoreboard moves significantly.
 

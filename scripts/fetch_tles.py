@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """Refresh data/tles.json with current TLEs from CelesTrak.
 
-Run on a schedule by .github/workflows/spacetrack.yml. Fetches a curated
-set of catalogue objects spanning the object classes relevant to SSA:
-stations, active payloads, a defunct satellite, ASAT/collision debris,
-and a spent rocket body.
+Run on a schedule by .github/workflows/spacetrack.yml. Fetches the five thesis satellites.
 
 Per-object failures fall back to the previous entry in data/tles.json,
 so a partial CelesTrak outage never blanks the map.
@@ -27,16 +24,11 @@ UA = {"User-Agent": "personal-site-groundtrack (github.io; contact: Vithurs@my.y
 
 # (query params, category, optional display-name override)
 TARGETS = [
-    ({"CATNR": 25544}, "station", "ISS (ZARYA)"),
-    ({"CATNR": 48274}, "station", "CSS (TIANHE)"),
-    ({"CATNR": 20580}, "payload", "HUBBLE (HST)"),
-    ({"CATNR": 25994}, "payload", "TERRA"),
-    ({"CATNR": 39634}, "payload", "SENTINEL-1A"),
-    ({"CATNR": 44713}, "payload", "STARLINK-1007"),
-    ({"CATNR": 27386}, "defunct", "ENVISAT (DEFUNCT)"),
-    ({"GROUP": "fengyun-1c-debris"}, "debris", "FENGYUN-1C DEB (ASAT)"),
-    ({"GROUP": "cosmos-2251-debris"}, "debris", "COSMOS-2251 DEB"),
-    ({"NAME": "SL-16 R/B"}, "rb", None),  # keep CelesTrak's name
+    ({"CATNR": 39265}, "thesis", "CASSIOPE"),
+    ({"CATNR": 39452}, "thesis", "Swarm A"),
+    ({"CATNR": 39451}, "thesis", "Swarm B"),
+    ({"CATNR": 39453}, "thesis", "Swarm C"),
+    ({"CATNR": 39089}, "thesis", "NEOSSat"),
 ]
 
 
@@ -88,7 +80,7 @@ def main() -> int:
         time.sleep(2)  # be polite to CelesTrak
 
     strict = os.environ.get("STRICT", "").strip() not in ("", "0", "false", "False")
-    if len(objects) < 4:
+    if len(objects) != len(TARGETS):
         print("SKIP: too few objects fetched; keeping existing data/tles.json.", file=sys.stderr)
         return 1 if strict else 0
 
