@@ -205,10 +205,10 @@
       const map = document.getElementById('gt-map');
       if(!map) return;
       const CAT = {
-        station:{ color:'#d6a341', label:'Station' },
-        payload:{ color:'#f3ecdc', label:'Payload' },
-        defunct:{ color:'#948e7e', label:'Defunct' },
-        debris: { color:'#c1572f', label:'Debris' },
+        station:{ color:'#81c6bc', label:'Station' },
+        payload:{ color:'#eaf3ff', label:'Payload' },
+        defunct:{ color:'#7e91a9', label:'Defunct' },
+        debris: { color:'#4f80b5', label:'Debris' },
         rb:     { color:'#7e95bd', label:'Rocket body' }
       };
       const W=1000, H=500;
@@ -414,7 +414,7 @@
       function drawStreak(frac){
         const x = streak.x0 + (streak.x1-streak.x0)*frac;
         const y = streak.y0 + (streak.y1-streak.y0)*frac;
-        ctx.strokeStyle = 'rgba(214,209,196,.5)';
+        ctx.strokeStyle = 'rgba(205,221,239,.5)';
         ctx.lineWidth = 1.6; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(streak.x0, streak.y0); ctx.lineTo(x,y); ctx.stroke();
         return [x,y];
@@ -424,13 +424,13 @@
         const pad = 16;
         const x = Math.min(streak.x0,streak.x1)-pad, y = Math.min(streak.y0,streak.y1)-pad;
         const w = Math.abs(streak.x1-streak.x0)+2*pad, h = Math.abs(streak.y1-streak.y0)+2*pad;
-        ctx.strokeStyle = '#d6a341'; ctx.lineWidth = 1.2; ctx.setLineDash([5,4]);
+        ctx.strokeStyle = '#81c6bc'; ctx.lineWidth = 1.2; ctx.setLineDash([5,4]);
         ctx.strokeRect(x,y,w,h); ctx.setLineDash([]);
         [[streak.x0,streak.y0],[streak.x1,streak.y1]].forEach(p=>{
-          ctx.strokeStyle = '#c1572f'; ctx.lineWidth = 1.4;
+          ctx.strokeStyle = '#4f80b5'; ctx.lineWidth = 1.4;
           ctx.beginPath(); ctx.arc(p[0],p[1],5,0,7); ctx.stroke();
         });
-        ctx.fillStyle = '#d6a341';
+        ctx.fillStyle = '#81c6bc';
         ctx.font = '11px "IBM Plex Mono", monospace';
         ctx.fillText('RSO CANDIDATE · SNR '+streak.snr, Math.max(6,x), Math.max(14,y-7));
       }
@@ -447,7 +447,7 @@
         } else if(phase==='scan'){
           drawBase(); drawStreak(1);
           const x = (t/1.1)*W;
-          ctx.strokeStyle = 'rgba(193,87,47,.65)'; ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(79,128,181,.65)'; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke();
           status.textContent = 'Running detection…';
           if(t>1.1){ phase='lock'; t0=ts; }
@@ -519,7 +519,7 @@
 
       // grid + axes
       [0,10000,20000,30000,40000,50000].forEach(v=>{
-        el('line',{x1:M.l,x2:W-M.r,y1:y(v),y2:y(v),stroke:'#e1d8c4','stroke-width':1});
+        el('line',{x1:M.l,x2:W-M.r,y1:y(v),y2:y(v),stroke:'#d9e4ef','stroke-width':1});
         const t = el('text',{x:M.l-8,y:y(v)+3,'text-anchor':'end',class:'tl-axis'});
         t.textContent = v ? (v/1000)+'k' : '0';
       });
@@ -528,12 +528,12 @@
         t.textContent = yr;
       });
 
-      // gradient (navy deepens to rust as congestion accelerates) + reveal clip
+      // gradient (navy transitions to blue as congestion accelerates) + reveal clip
       const defs = el('defs',{});
       const lg = el('linearGradient',{id:'tl-grad',x1:'0',y1:'0',x2:'1',y2:'0'},defs);
       el('stop',{offset:'0%','stop-color':'#1f2c44'},lg);
       el('stop',{offset:'78%','stop-color':'#1f2c44'},lg);
-      el('stop',{offset:'100%','stop-color':'#c1572f'},lg);
+      el('stop',{offset:'100%','stop-color':'#4f80b5'},lg);
       const clip = el('clipPath',{id:'tl-clip'},defs);
       const clipRect = el('rect',{x:0,y:0,width:reduceMotion?W:0,height:H},clip);
 
@@ -554,8 +554,8 @@
       const marks = events.map(([yr,name,desc])=>{
         const cx = x(yr), cy = y(countAt(yr));
         const isToday = yr===YR1;
-        el('line',{x1:cx,x2:cx,y1:cy,y2:H-M.b,stroke:'rgba(193,87,47,.25)','stroke-width':1}, plot);
-        const dot = el('circle',{cx,cy,r:isToday?7:5.5,fill:isToday?'#d6a341':'#c1572f',
+        el('line',{x1:cx,x2:cx,y1:cy,y2:H-M.b,stroke:'rgba(79,128,181,.25)','stroke-width':1}, plot);
+        const dot = el('circle',{cx,cy,r:isToday?7:5.5,fill:isToday?'#81c6bc':'#4f80b5',
           stroke:'#fff','stroke-width':1.5,tabindex:0,role:'button'});
         dot.classList.add('tl-event');
         if(!reduceMotion) dot.classList.add('off');
@@ -581,7 +581,7 @@
 
       // scrub crosshair
       const cross = el('g',{class:'tl-cross'});
-      const cLine = el('line',{y1:M.t,y2:H-M.b,stroke:'#c1572f','stroke-width':1,'stroke-dasharray':'2 3'},cross);
+      const cLine = el('line',{y1:M.t,y2:H-M.b,stroke:'#4f80b5','stroke-width':1,'stroke-dasharray':'2 3'},cross);
       const cDot  = el('circle',{r:4.5,fill:'#1f2c44',stroke:'#fff','stroke-width':1.5},cross);
 
       // readout
