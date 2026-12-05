@@ -65,3 +65,15 @@ Section II renders three in-browser demonstrations:
 - **Live ground tracks** — `data/tles.json` (refreshed daily by the same workflow, from CelesTrak) propagated client-side with SGP4 via a vendored copy of [satellite.js](https://github.com/shashwatak/satellite-js) v5 (`assets/vendor/satellite.min.js`, MIT). The seed file ships with stations/payloads; the first workflow run adds ENVISAT, a Starlink, Fengyun-1C and Cosmos-2251 debris pieces, and an SL-16 rocket body. To change the object set, edit `TARGETS` in `scripts/fetch_tles.py`.
 - **Streak-detection demo** — pure canvas simulation, no data dependencies.
 - **Population timeline** — approximate historical counts hard-coded in `index.html` (search `POPULATION TIMELINE`); update the 2026 endpoint if the scoreboard moves significantly.
+
+## Journal figure sources and licenses
+
+- <a href="https://doi.org/10.3390/s26206400">Initial Orbit Determination of Low-Earth-Orbiting Objects Using Multi-Site Space-Based Optical Observations</a> · Figure 3 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web
+- <a href="https://doi.org/10.3390/aerospace13070607">Space Situational Awareness in Very Low Earth Orbit for Re-entry Object Monitoring</a> · Figure 2 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web
+- <a href="https://doi.org/10.1038/s41597-026-07736-9">An On-Orbit Star Tracker Benchmark for Resident Space Object Detection and Attitude Estimation</a> · Figure 3 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web
+- <a href="https://doi.org/10.3390/aerospace13030287">Light-Curve Classification of Resident Space Objects for Space Situational Awareness: A Scoping Review</a> · Figure 3 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web
+- <a href="https://doi.org/10.3390/rs18050755">Resident Space Object (RSO) Tracking in Space-Based, Low Resolution, Non-Constant-Attitude Imagery</a> · Figure 8 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web
+- <a href="https://doi.org/10.3390/s26010179">RSONAR: Data-Driven Evaluation of Dual-Use Star Tracker for Stratospheric Space Situational Awareness (SSA)</a> · Figure 8 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web
+- <a href="https://doi.org/10.1016/j.asr.2025.08.006">OrbitTrack: Advanced RSO Detection and Tracking from Wide Field-of-View On-Orbit Images</a> · Figure 4 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>
+- <a href="https://doi.org/10.3390/rs16050749">Technology Demonstration of Space Situational Awareness (SSA) Mission on Stratospheric Balloon Platform</a> · Figure 2 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web
+- <a href="https://doi.org/10.3390/s23249668">Comparative Analysis of Resident Space Object (RSO) Detection Methods</a> · Figure 4 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web
