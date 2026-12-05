@@ -27,6 +27,11 @@ UA = {"User-Agent": "personal-site-groundtrack (github.io; contact: Vithurs@my.y
 
 # (query params, category, optional display-name override)
 TARGETS = [
+    ({"CATNR": 39265}, "thesis", "CASSIOPE"),
+    ({"CATNR": 39452}, "thesis", "Swarm A"),
+    ({"CATNR": 39451}, "thesis", "Swarm B"),
+    ({"CATNR": 39453}, "thesis", "Swarm C"),
+    ({"CATNR": 39089}, "thesis", "NEOSSat"),
     ({"CATNR": 25544}, "station", "ISS (ZARYA)"),
     ({"CATNR": 48274}, "station", "CSS (TIANHE)"),
     ({"CATNR": 20580}, "payload", "HUBBLE (HST)"),

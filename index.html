@@ -1445,12 +1445,17 @@
       Track objects from the public catalogue, look for a streak in a simulated star field, or explore how the tracked orbital population has grown.
     </p>
 
-    <h3 class="live-sub">Live ground tracks</h3>
+    <h3 class="live-sub" id="ground-tracks">Live ground tracks</h3>
     <p class="live-lead">
-      These are real objects from the public catalogue, propagated with
-      <strong>SGP4</strong> from TLEs refreshed daily — the same propagation model behind my
-      coordinate-transformation and catalogue-association work. Click or tap an object for its
-      current state; the dashed line is its ground track for the surrounding ±50 minutes.
+      For my PhD thesis, I worked with data from <strong>CASSIOPE</strong>, the
+      <strong>Swarm</strong> mission, and <strong>NEOSSat</strong>. Their satellites appear in gold.
+      Choose an object below or tap it on the map. The dashed line shows its estimated path
+      from 50 minutes ago to 50 minutes from now. Positions are calculated with SGP4
+      using public orbital elements from CelesTrak.
+    </p>
+    <p id="gt-controls" hidden>
+      <label for="gt-select">Track an object</label>
+      <select id="gt-select" style="max-width:100%;font:inherit;padding:.35em;margin-bottom:1em"></select>
     </p>
     <div class="gt-panel">
       <div class="gt-map-wrap">
@@ -2138,6 +2143,7 @@
       const map = document.getElementById('gt-map');
       if(!map) return;
       const CAT = {
+        thesis: { color:'#ffcc66', label:'Thesis missions' },
         station:{ color:'#81c6bc', label:'Station' },
         payload:{ color:'#eaf3ff', label:'Payload' },
         defunct:{ color:'#7e91a9', label:'Defunct' },
@@ -2223,8 +2229,22 @@
           };
         }
 
+        const picker = document.getElementById('gt-select');
+        if(picker){
+          for(const thesis of [true, false]){
+            const group = document.createElement('optgroup');
+            group.label = thesis ? 'Thesis missions' : 'Other objects';
+            objs.filter(o=>(o.cat==='thesis')===thesis).forEach(o=>{
+              group.appendChild(new Option(o.name, String(o.id)));
+            });
+            if(group.children.length) picker.appendChild(group);
+          }
+          picker.addEventListener('change', ()=>select(objs.find(o=>String(o.id)===picker.value)));
+          document.getElementById('gt-controls').hidden = false;
+        }
         let sel = null;
         function select(o){
+          if(picker) picker.value = String(o.id);
           sel = o;
           drawTrack();
           paintInfo();

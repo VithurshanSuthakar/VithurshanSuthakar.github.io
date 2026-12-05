@@ -205,6 +205,7 @@
       const map = document.getElementById('gt-map');
       if(!map) return;
       const CAT = {
+        thesis: { color:'#ffcc66', label:'Thesis missions' },
         station:{ color:'#81c6bc', label:'Station' },
         payload:{ color:'#eaf3ff', label:'Payload' },
         defunct:{ color:'#7e91a9', label:'Defunct' },
@@ -290,8 +291,22 @@
           };
         }
 
+        const picker = document.getElementById('gt-select');
+        if(picker){
+          for(const thesis of [true, false]){
+            const group = document.createElement('optgroup');
+            group.label = thesis ? 'Thesis missions' : 'Other objects';
+            objs.filter(o=>(o.cat==='thesis')===thesis).forEach(o=>{
+              group.appendChild(new Option(o.name, String(o.id)));
+            });
+            if(group.children.length) picker.appendChild(group);
+          }
+          picker.addEventListener('change', ()=>select(objs.find(o=>String(o.id)===picker.value)));
+          document.getElementById('gt-controls').hidden = false;
+        }
         let sel = null;
         function select(o){
+          if(picker) picker.value = String(o.id);
           sel = o;
           drawTrack();
           paintInfo();
