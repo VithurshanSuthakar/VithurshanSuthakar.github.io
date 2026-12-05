@@ -945,6 +945,8 @@
   .tl-vline.on { stroke-dashoffset: 0; }
   .tl-particle { pointer-events: none; }
 
+  .recording { display:block; width:100%; max-width:560px; min-height:200px; aspect-ratio:16/9; border:0; margin:12px 0; background:#111; }
+  @media print { .recording { display:none; } }
 </style>
 <link rel="stylesheet" href="assets/research.css">
 </head>
@@ -961,7 +963,7 @@
     <div>
       <h1>Vithurshan Suthakar</h1>
       <p class="profile-role">PhD candidate in Earth and Space Science, York University</p>
-      <p class="profile-bio">I study how to find faint satellites and debris in optical images. I work with observations from star trackers and balloon payloads, and I’m building an event-camera payload to see what it can pick up that a conventional camera might miss. I’m supervised by <a href="https://lassonde.yorku.ca/users/reginal">Prof. Regina Lee</a>, and <a href="https://lassonde.yorku.ca/users/gunho-sohn">Prof. Gunho Sohn</a> serves on my PhD committee.</p>
+      <p class="profile-bio">I study how to find faint satellites and debris in optical images. I work with observations from star trackers and balloon payloads, and I’m building an event-camera payload to see what it can pick up that a conventional camera might miss. I’m supervised by <a href="https://lassonde.yorku.ca/users/reginal">Prof. Regina Lee</a>. I work closely with <a href="https://lassonde.yorku.ca/users/gunho-sohn">Prof. Gunho Sohn</a>, who serves on my PhD committee.</p>
       <ul class="profile-links" aria-label="Contact and profiles">
         <li><a href="mailto:Vithurs@my.yorku.ca">Email</a></li>
         <li><a href="https://scholar.google.ca/citations?user=628lIjAAAAAJ">Google Scholar</a></li>
@@ -986,7 +988,7 @@
     </figure>
     <div class="work-text">
       <p class="work-venue"><i>Scientific Data</i>, 2026</p>
-      <h3>DUST: An on-orbit star tracker benchmark</h3>
+      <h3>DUST: An on-orbit dual use star tracker benchmark</h3>
       <p>How do you tell a faint satellite from a star when the camera itself is moving? We annotated 1,378 images from CASSIOPE so others can test detection, tracking, and attitude estimation on the same observations.</p>
       <p class="work-links"><a href="https://vithurshansuthakar.github.io/DUST/">Project</a><a href="https://doi.org/10.1038/s41597-026-07736-9">Paper</a><a href="https://zenodo.org/records/20255672">Data and code</a></p>
     </div>
@@ -998,7 +1000,7 @@
     </figure>
     <div class="work-text">
       <p class="work-venue"><i>Sensors</i>, 2026</p>
-      <h3>RSONAR: Looking for orbital objects from a balloon</h3>
+      <h3>RSONAR: Looking for resident space objects from a balloon</h3>
       <p>We flew a camera on a stratospheric balloon and used the flight images to test whether it could measure stars for pointing and pick out moving objects in the same field.</p>
       <p class="work-links"><a href="https://doi.org/10.3390/s26010179">Paper</a></p>
     </div>
@@ -1130,7 +1132,8 @@
         <div class="pub-main">
           <h3><a href="https://doi.org/10.1016/j.asr.2025.08.006">OrbitTrack: Advanced RSO Detection and Tracking from Wide Field-of-View On-Orbit Images</a></h3>
           <p class="authors">Jeong, Y., <span class="me">Suthakar, V.</span>, Qashoa, R., Sohn, G., Lee, R.S.K.</p>
-          <p class="venue">Advances in Space Research, 76(8), 4387–4400, 2025</p>
+          <p class="venue">Advances in Space Research, 76(8), 4387–4400, 2025 · <a href="https://www.youtube.com/watch?v=-4gGGCjAy8U">Watch the OrbitTrack demo on YouTube</a></p>
+          <iframe class="recording" src="https://www.youtube-nocookie.com/embed/-4gGGCjAy8U" id="orbittrack-demo" title="OrbitTrack demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
           <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/04176220cbbd9e29ed797cc5171ae8de333a330d" aria-label="3 citations on Semantic Scholar">3 citations</a></p>
         </div>
       </li>
@@ -1394,20 +1397,6 @@
       </li>
 
     </ul>
-    <details id="publication-image-credits">
-      <summary>Image credits</summary>
-      <ul>
-        <li><a href="https://doi.org/10.3390/s26206400">Initial Orbit Determination of Low-Earth-Orbiting Objects Using Multi-Site Space-Based Optical Observations</a> · Figure 3 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web</li>
-        <li><a href="https://doi.org/10.3390/aerospace13070607">Space Situational Awareness in Very Low Earth Orbit for Re-entry Object Monitoring</a> · Figure 2 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web</li>
-        <li><a href="https://doi.org/10.1038/s41597-026-07736-9">An On-Orbit Star Tracker Benchmark for Resident Space Object Detection and Attitude Estimation</a> · Figure 3 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web</li>
-        <li><a href="https://doi.org/10.3390/aerospace13030287">Light-Curve Classification of Resident Space Objects for Space Situational Awareness: A Scoping Review</a> · Figure 3 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web</li>
-        <li><a href="https://doi.org/10.3390/rs18050755">Resident Space Object (RSO) Tracking in Space-Based, Low Resolution, Non-Constant-Attitude Imagery</a> · Figure 8 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web</li>
-        <li><a href="https://doi.org/10.3390/s26010179">RSONAR: Data-Driven Evaluation of Dual-Use Star Tracker for Stratospheric Space Situational Awareness (SSA)</a> · Figure 8 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web</li>
-        <li><a href="https://doi.org/10.1016/j.asr.2025.08.006">OrbitTrack: Advanced RSO Detection and Tracking from Wide Field-of-View On-Orbit Images</a> · Figure 4 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></li>
-        <li><a href="https://doi.org/10.3390/rs16050749">Technology Demonstration of Space Situational Awareness (SSA) Mission on Stratospheric Balloon Platform</a> · Figure 2 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web</li>
-        <li><a href="https://doi.org/10.3390/s23249668">Comparative Analysis of Resident Space Object (RSO) Detection Methods</a> · Figure 4 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web</li>
-      </ul>
-    </details>
   </section>
 </div>
   <div class="orbenv" id="orbenv">
@@ -1794,6 +1783,19 @@
       <div>
         <h3>Space Situational Awareness &amp; Sustainability</h3>
         <p>Invited guest seminar for Students for the Exploration and Development of Space (SEDS) Canada.</p>
+      </div>
+    </div>
+
+    <div class="feature-block">
+      <div>
+        <div class="stat">10/25</div>
+        <div class="stat-label">Invited talk</div>
+      </div>
+      <div>
+        <h3>Stratospheric Based Space Situational Awareness</h3>
+        <p>York AICO TeleTube, York University · October 31, 2025</p>
+        <p><a href="https://www.youtube.com/watch?v=k1ntpUxbOgM&amp;t=240s">Watch on YouTube from 4:00</a></p>
+        <iframe class="recording" src="https://www.youtube-nocookie.com/embed/k1ntpUxbOgM?start=240" id="york-aico-talk" title="York AICO TeleTube invited talk from 4:00" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
       </div>
     </div>
 
