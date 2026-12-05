@@ -83,7 +83,7 @@ section:not(.research) { padding-block:clamp(34px,5vw,52px); }
 .journal-figure figcaption { margin-top:5px; font-size:.71rem; color:var(--ink-faint); line-height:1.42; }
 .journal-paper .pub-main .venue { margin-bottom:6px; }
 .journal-cited { display:inline-block; margin:0; padding:2px 8px; border:1px solid var(--rule-2); border-radius:4px; color:var(--ink-soft); font-size:.79rem; font-weight:600; font-variant-numeric:tabular-nums; }
-#publication-image-credits { margin-top:14px; color:var(--ink-soft); font-size:.78rem; }
+#publication-image-credits { flex-basis:100%; overflow-wrap:anywhere; color:var(--ink-soft); font-size:.78rem; }
 #publication-image-credits summary { cursor:pointer; width:fit-content; }
 #publication-image-credits ul { padding-inline-start:1.2em; margin-top:6px; }
 #publication-image-credits li + li { margin-top:4px; }
