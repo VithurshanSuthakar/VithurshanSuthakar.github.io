@@ -2,7 +2,7 @@
 
 Personal academic website of **Vithurshan Suthakar** — PhD candidate in Earth and Space Science, York University. Optical detection and image processing for Space Situational Awareness.
 
-Single static `index.html` with no build step, frameworks, or dependencies. Hosted on GitHub Pages.
+Static site with no build step. `index.html` contains the content and demos, with the portfolio visual styles in `assets/research.css`. Hosted on GitHub Pages.
 
 ## Structure
 
@@ -37,7 +37,9 @@ Single static `index.html` with no build step, frameworks, or dependencies. Host
 
 Everything lives in `index.html`:
 
-- **Publications** — add a `<li class="pub-item" data-type="journal|conference|review">` block inside `#pub-list`. The filter buttons pick up `data-type` automatically.
+- **Selected projects** — update the three featured cards in `#research`. Use attributed observation imagery or hardware photos, and distinguish flight results from pre-flight work.
+  The DUST thumbnail is resized from the [DUST project annotation figure](https://vithurshansuthakar.github.io/DUST/). The RSONAR photograph is Fig. 1 from Suthakar et al., Sensors 26(1), 179 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), resized for the web.
+- **Publications** — add a `<li class="pub-item" data-type="journal|proceedings|conference|preprint|dataset|thesis">` block inside `#pub-list`. The filter buttons pick up `data-type` automatically.
 - **Experience / Teaching / Awards** — copy an existing `.post`, `.course`, or `.award-item` block.
 - **Photos** — drop into `assets/` and reference with a `.figure` block. Resize to ≤1600 px wide and compress before committing (keeps the page fast).
 
