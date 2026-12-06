@@ -952,22 +952,36 @@
   .recording { display:block; width:100%; max-width:560px; min-height:200px; aspect-ratio:16/9; border:0; margin:12px 0; background:#111; }
   @media print { .recording { display:none; } }
 </style>
-<link rel="stylesheet" href="assets/research.css">
+<link rel="stylesheet" href="assets/research.css?v=8">
 </head>
 <body>
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 
+<nav class="site-index" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="#top">V. Suthakar</a>
+    <div class="primary">
+      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#live">Orbit tools</a><a href="#teaching">Teaching</a><a href="#outreach">Outreach</a>
+    </div>
+    <details id="contents">
+      <summary>Sections</summary>
+      <div class="destinations">
+        <a href="#about">About</a><a href="#research">Selected research</a><a href="#publications">Publications</a>
+        <a href="#live">Orbit tools</a><a href="#ground-tracks">Live ground tracks</a><a href="#orbenv">Catalogue snapshot</a>
+        <a href="#teaching">Teaching</a><a href="#service">Student leadership</a><a href="#outreach">Science communication</a>
+        <a href="#experience">Experience</a><a href="#awards">Awards &amp; funding</a><a href="#contact">Contact</a>
+      </div>
+    </details>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 <header class="profile wrap" id="top">
-  <nav class="profile-nav" aria-label="Main navigation">
-    <a class="profile-home" href="#top">V. Suthakar</a>
-    <div><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#outreach">Science Communication</a><a href="#contact">Contact</a></div>
-  </nav>
-  <div class="profile-intro">
+  <div class="profile-intro" id="about">
     <div>
       <h1>Vithurshan Suthakar</h1>
       <p class="profile-role">PhD candidate in Earth and Space Science, York University</p>
-      <p class="profile-bio">I study how to find faint satellites and debris in optical images. I work with observations from star trackers and balloon payloads, and I’m building an event-camera payload to see what it can pick up that a conventional camera might miss. I’m supervised by <a href="https://lassonde.yorku.ca/users/reginal">Prof. Regina Lee</a>. I work closely with <a href="https://lassonde.yorku.ca/users/gunho-sohn">Prof. Gunho Sohn</a>, who serves on my PhD committee.</p>
+      <p class="profile-bio">I study how to detect faint satellites and space debris in optical images. At York’s <a href="https://nanosatellite.lab.yorku.ca/">Nanosatellite Research Laboratory</a>, I work with star trackers and balloon observations and am building an event-camera payload. I’m supervised by <a href="https://lassonde.yorku.ca/users/reginal">Prof. Regina Lee</a>. I work closely with <a href="https://lassonde.yorku.ca/users/gunho-sohn">Prof. Gunho Sohn</a>, who serves on my PhD committee.</p>
       <ul class="profile-links" aria-label="Contact and profiles">
         <li><a href="mailto:Vithurs@my.yorku.ca">Email</a></li>
         <li><a href="https://scholar.google.ca/citations?user=628lIjAAAAAJ">Google Scholar</a></li>
@@ -977,6 +991,9 @@
     </div>
     <img class="profile-photo" src="assets/photo.png" alt="Vithurshan Suthakar" width="499" height="447" fetchpriority="high">
   </div>
+  <nav class="highlights" aria-label="Interactive map and recordings">
+    <a href="#ground-tracks">Live map</a><a href="#orbittrack-demo">OrbitTrack demo</a><a href="#york-aico-talk">York AICO talk</a>
+  </nav>
 </header>
 
 <main id="main-content">
@@ -1026,16 +1043,15 @@
       <p class="publication-metrics"><span class="metric-values"><strong>42</strong> citations · h-index <strong>3</strong></span> <span>(<a href="https://www.semanticscholar.org/author/Vithurshan-Suthakar/2273263367">Semantic Scholar</a>, <time datetime="2026-12-05">Dec 5, 2026</time>)</span></p>
     </div>
     <p class="sec-intro">
-      Journal articles, conference proceedings, presentations, preprints, datasets, and my MSc thesis.
-      See also <a href="https://orcid.org/0009-0009-7444-2825">ORCID</a> and
+      Find my work on <a href="https://orcid.org/0009-0009-7444-2825">ORCID</a> and
       <a href="https://scholar.google.ca/citations?user=628lIjAAAAAJ&amp;hl=en">Google Scholar</a>.
     </p>
 
     <div class="pub-filter" role="group" aria-label="Filter publications by type">
       <button class="active" data-filter="all">All</button>
       <button data-filter="journal">Journal articles</button>
-      <button data-filter="proceedings">Conference proceedings</button>
-      <button data-filter="conference">Conference Presentations / Talks</button>
+      <button data-filter="proceedings">Proceedings</button>
+      <button data-filter="conference">Talks &amp; posters</button>
       <button data-filter="preprint">Preprints</button>
       <button data-filter="dataset">Datasets</button>
       <button data-filter="thesis">Thesis</button>
@@ -1402,51 +1418,11 @@
 
     </ul>
   </section>
-</div>
-  <div class="orbenv" id="orbenv">
-    <div class="wrap">
-      <div class="orbenv-head">
-        <h2>Orbital catalogue snapshot</h2>
-        <span class="orbenv-src"><span class="dot" aria-hidden="true"></span>
-          Source: <a href="https://www.space-track.org" target="_blank" rel="noopener">Space-Track.org</a>
-          &nbsp;·&nbsp; snapshot dated <span id="st-date">2026-06-13</span>
-        </span>
-      </div>
-
-      <details class="orbenv-alert" id="st-alert">
-        <summary class="tag">Archived catalogue advisory</summary>
-        <p id="st-alert-text">U.S. Space Forces – Space (S4S) has confirmed the breakup of a Chinese Zhuque-2E rocket body launched from the Jiuquan Satellite Launch Center, China, on 9 June 2026, likely at 0847 UTC. Tracked pieces are being incorporated into routine conjunction assessment to support spaceflight safety; there are currently no threats to human spaceflight and analysis is ongoing.</p>
-      </details>
-
-      <div class="orbenv-grid">
-        <div>
-          <div class="num st-num" data-key="active_payloads">12,100</div>
-          <div class="lab">Active payloads</div>
-        </div>
-        <div>
-          <div class="num st-num" data-key="analyst_objects">16,700</div>
-          <div class="lab">Analyst objects</div>
-        </div>
-        <div>
-          <div class="num st-num" data-key="debris">22,000</div>
-          <div class="lab">Tracked debris</div>
-        </div>
-        <div>
-          <div class="num st-num" data-key="total">50,800</div>
-          <div class="lab">Objects tracked in orbit</div>
-        </div>
-      </div>
-      <p class="orbenv-note">Approximate counts from the U.S. Space Force public catalogue — the population my detection and tracking research aims to help monitor.</p>
-    </div>
-  </div>
-
-
-<div class="wrap">
   <section id="live">
 
-    <h2 class="sec-title">Try the observation tools</h2>
+    <h2 class="sec-title">Orbit and imaging tools</h2>
     <p class="sec-intro">
-      Track objects from the public catalogue, look for a streak in a simulated star field, or explore how the tracked orbital population has grown.
+      <a href="#ground-tracks">Live ground tracks</a> · <a href="#streaks">Streak detection</a> · <a href="#population">Orbital population</a> · <a href="#orbenv">Catalogue snapshot</a>
     </p>
 
     <h3 class="live-sub" id="ground-tracks">Live ground tracks</h3>
@@ -1497,7 +1473,7 @@
     <div class="gt-info" id="gt-info"><span style="color:var(--ink-faint)">Loading orbital elements…</span></div>
     <p class="orbenv-note" id="gt-note">TLE source: CelesTrak, refreshed daily by GitHub Action · propagation: satellite.js (SGP4), in-browser.</p>
 
-    <h3 class="live-sub">The needle in the star field</h3>
+    <h3 class="live-sub" id="streaks">Find a satellite streak</h3>
     <div class="sd-grid">
       <div>
         <div class="sd-frame">
@@ -1516,7 +1492,7 @@
       </div>
     </div>
 
-    <h3 class="live-sub">Six decades of congestion</h3>
+    <h3 class="live-sub" id="population">Orbital population over time</h3>
     <p class="live-lead">
       How the tracked population grew from a single sphere in 1957 to the
       <a href="#orbenv">objects in the dated catalogue snapshot</a>. The chart replays six decades as it
@@ -1536,6 +1512,46 @@
     </div>
     <p class="orbenv-note">Counts are approximate, assembled from public USSPACECOM/Space-Track catalogue history; the 2026 figure uses the latest catalogue snapshot available to this site (analyst objects included from 2020, when the Space Fence radar came online).</p>
   </section>
+</div>
+  <div class="orbenv" id="orbenv">
+    <div class="wrap">
+      <div class="orbenv-head">
+        <h2>Orbital catalogue snapshot</h2>
+        <span class="orbenv-src"><span class="dot" aria-hidden="true"></span>
+          Source: <a href="https://www.space-track.org" target="_blank" rel="noopener">Space-Track.org</a>
+          &nbsp;·&nbsp; snapshot dated <span id="st-date">2026-06-13</span>
+        </span>
+      </div>
+
+      <details class="orbenv-alert" id="st-alert">
+        <summary class="tag">Archived catalogue advisory</summary>
+        <p id="st-alert-text">U.S. Space Forces – Space (S4S) has confirmed the breakup of a Chinese Zhuque-2E rocket body launched from the Jiuquan Satellite Launch Center, China, on 9 June 2026, likely at 0847 UTC. Tracked pieces are being incorporated into routine conjunction assessment to support spaceflight safety; there are currently no threats to human spaceflight and analysis is ongoing.</p>
+      </details>
+
+      <div class="orbenv-grid">
+        <div>
+          <div class="num st-num" data-key="active_payloads">12,100</div>
+          <div class="lab">Active payloads</div>
+        </div>
+        <div>
+          <div class="num st-num" data-key="analyst_objects">16,700</div>
+          <div class="lab">Analyst objects</div>
+        </div>
+        <div>
+          <div class="num st-num" data-key="debris">22,000</div>
+          <div class="lab">Tracked debris</div>
+        </div>
+        <div>
+          <div class="num st-num" data-key="total">50,800</div>
+          <div class="lab">Objects tracked in orbit</div>
+        </div>
+      </div>
+      <p class="orbenv-note">Approximate counts from the U.S. Space Force public catalogue — the population my detection and tracking research aims to help monitor.</p>
+    </div>
+  </div>
+
+
+<div class="wrap">
   <section id="teaching">
     <h2 class="sec-title">Teaching</h2>
     <p>Course direction, capstone advising and graduate teaching assistantships at York University.</p>
@@ -1577,118 +1593,9 @@
       <li><strong>2024–2026</strong> — Served as Vice President of Outreach.</li>
     </ul>
   </section>
-  <section id="about">
-    <div class="intro">
-      <div class="intro-grid">
-        <div>
-          <h2>About me</h2>
-          <p>
-            I'm a PhD candidate in Earth and Space Science at York University, supervised by
-            <a href="https://lassonde.yorku.ca/users/reginal">Prof. Regina Lee</a> at York’s <a href="https://nanosatellite.lab.yorku.ca/">Nanosatellite Research Laboratory</a>. My work sits between optical instrumentation and image
-            processing, applied to <strong>Resident Space Object (RSO) detection, tracking, and
-            characterization</strong> — built from ground-based telescopes, stratospheric balloon
-            payloads, and on-orbit star-tracker imagery.
-          </p>
-          <p>
-            My doctoral research extends my MSc thesis, <em>Image Processing for Stratospheric-Based
-            Space Situational Awareness</em>, toward space-based and high-altitude platforms for
-            tracking debris and active satellites in increasingly congested orbital regimes. I've
-            contributed to the <strong>RSONAR</strong> stratospheric balloon program and the
-            <strong>SSA Stratospheric</strong> mission, selected through ESA's REXUS/BEXUS programme — from
-            payload design and sensor integration through to the detection algorithms that process
-            the resulting imagery.
-          </p>
-          <p>
-            Alongside research, I work as a teaching assistant across astronomy, planetary science,
-            optics, and geophysics courses, and take part regularly in public space-science outreach.
-          </p>
-        </div>
-
-      </div>
-
-
-    </div>
-  </section>
-  <section id="experience">
-
-    <h2 class="sec-title">Experience</h2>
-
-    <div class="post">
-      <div class="post-head">
-        <h3>Software Engineer — C++ &amp; Python</h3>
-        <span class="post-when">May 2022 — present</span>
-      </div>
-      <span class="post-org">York University, RSONAR Stratospheric Balloon Missions</span>
-      <ul>
-        <li>Designed and tested payload systems for high-altitude SSA missions, focused on sensor integration and autonomous operation.</li>
-        <li>Built image processing pipelines analyzing 300,000+ space-based images for RSO detection and characterization.</li>
-        <li>Performed sensor interfacing, hardware integration, and environmental (thermal/vacuum) testing.</li>
-        <li>Implemented orbital modelling and coordinate transformations (ECI, ECEF, quaternions) for RSOs and observer reference frames.</li>
-        <li>Ran flight simulations and optimized system parameters for imaging performance and reliability.</li>
-      </ul>
-      <span class="post-stack">Python — C++ — OpenCV — CUDA</span>
-    </div>
-
-    <div class="post">
-      <div class="post-head">
-        <h3>Science Lead — ESA BEXUS</h3>
-        <span class="post-when">Oct 2024 — May 2025</span>
-      </div>
-      <span class="post-org">Proposed via REXUS/BEXUS Workshop, ESA</span>
-      <ul>
-        <li>Proposed the ESA BEXUS experiment based on my master's SSA research, selected at ESA's REXUS/BEXUS Workshop.</li>
-        <li>Designed a stratospheric payload using optical and infrared sensors for RSO brightness characterization above 25 km altitude.</li>
-        <li>Led STK-based performance simulations and sensor trade studies — tracking duration, SNR, spatial resolution.</li>
-        <li>Presented pre-flight simulations at the 9th European Conference on Space Debris, including data fusion with ESA DISCOS, GCAT, and public SSA catalogues.</li>
-      </ul>
-      <span class="post-stack">Python — STK</span>
-    </div>
-
-    <div class="post">
-      <div class="post-head">
-        <h3>Flight Software Developer</h3>
-        <span class="post-when">Feb 2025 — May 2025</span>
-      </div>
-      <span class="post-org">Magellan Aerospace</span>
-      <ul>
-        <li>Performed pre-mission design analysis in AGI STK to assess orbital access and coverage for a SAR satellite constellation.</li>
-        <li>Developed firmware for multi-sensor payloads using NASA Core Flight Software (cFS) for a Canadian SSA mission.</li>
-        <li>Integrated real-time sensor data streams and ran unit/integration testing in an ISO 8 cleanroom.</li>
-        <li>Applied uncertainty quantification for task scheduling and performance modelling in autonomous systems.</li>
-      </ul>
-      <span class="post-stack">C — Bash — Git — Docker</span>
-    </div>
-
-    <div class="post">
-      <div class="post-head">
-        <h3>Microfabrication Facility Assistant</h3>
-        <span class="post-when">May 2022 — Mar 2023</span>
-      </div>
-      <span class="post-org">York University Microfabrication Facility (YMF)</span>
-      <ul>
-        <li>Operated and maintained microfabrication tools (PECVD, MOCVD, PVD, plasma etch, e-beam evaporator, sputtering) with zero downtime.</li>
-        <li>Produced and inspected 100+ photomasks using laser plotting and optical microscopy for graduate research components.</li>
-        <li>Maintained lab safety and process reliability; trained and onboarded new researchers.</li>
-      </ul>
-      <span class="post-stack">Java — JavaScript</span>
-    </div>
-
-    <div class="post">
-      <div class="post-head">
-        <h3>Electrical Team Member — ESSENCE CubeSat</h3>
-        <span class="post-when">Oct 2021 — May 2022</span>
-      </div>
-      <span class="post-org">Electrical Educational Space Science and Engineering CubeSat Experiment</span>
-      <ul>
-        <li>Created schematics and layouts for a multi-layer PCB with SDRAM and FRAM chips.</li>
-        <li>Verified PCB RAM board pinouts and integrated with microcontrollers.</li>
-        <li>Researched and selected components to meet mission requirements.</li>
-      </ul>
-    </div>
-  </section>
   <section id="outreach">
 
-    <h2 class="sec-title">Science Communication</h2>
+    <h2 class="sec-title">Science communication</h2>
 
     <div class="feature-block">
       <div>
@@ -1840,6 +1747,84 @@
   </section>
 
   <!-- AWARDS -->
+  <section id="experience">
+
+    <h2 class="sec-title">Experience</h2>
+    <p class="sec-intro">My PhD builds on my MSc thesis, <em>Image Processing for Stratospheric-Based Space Situational Awareness</em>. On RSONAR and the REXUS/BEXUS mission SSA Stratospheric, I worked on payload design, sensor integration and image processing.</p>
+
+    <div class="post">
+      <div class="post-head">
+        <h3>Software Engineer — C++ &amp; Python</h3>
+        <span class="post-when">May 2022 — present</span>
+      </div>
+      <span class="post-org">York University, RSONAR Stratospheric Balloon Missions</span>
+      <ul>
+        <li>Designed and tested payload systems for high-altitude SSA missions, focused on sensor integration and autonomous operation.</li>
+        <li>Built image processing pipelines analyzing 300,000+ space-based images for RSO detection and characterization.</li>
+        <li>Performed sensor interfacing, hardware integration, and environmental (thermal/vacuum) testing.</li>
+        <li>Implemented orbital modelling and coordinate transformations (ECI, ECEF, quaternions) for RSOs and observer reference frames.</li>
+        <li>Ran flight simulations and optimized system parameters for imaging performance and reliability.</li>
+      </ul>
+      <span class="post-stack">Python — C++ — OpenCV — CUDA</span>
+    </div>
+
+    <div class="post">
+      <div class="post-head">
+        <h3>Science Lead — ESA BEXUS</h3>
+        <span class="post-when">Oct 2024 — May 2025</span>
+      </div>
+      <span class="post-org">Proposed via REXUS/BEXUS Workshop, ESA</span>
+      <ul>
+        <li>Proposed the ESA BEXUS experiment based on my master's SSA research, selected at ESA's REXUS/BEXUS Workshop.</li>
+        <li>Designed a stratospheric payload using optical and infrared sensors for RSO brightness characterization above 25 km altitude.</li>
+        <li>Led STK-based performance simulations and sensor trade studies — tracking duration, SNR, spatial resolution.</li>
+        <li>Presented pre-flight simulations at the 9th European Conference on Space Debris, including data fusion with ESA DISCOS, GCAT, and public SSA catalogues.</li>
+      </ul>
+      <span class="post-stack">Python — STK</span>
+    </div>
+
+    <div class="post">
+      <div class="post-head">
+        <h3>Flight Software Developer</h3>
+        <span class="post-when">Feb 2025 — May 2025</span>
+      </div>
+      <span class="post-org">Magellan Aerospace</span>
+      <ul>
+        <li>Performed pre-mission design analysis in AGI STK to assess orbital access and coverage for a SAR satellite constellation.</li>
+        <li>Developed firmware for multi-sensor payloads using NASA Core Flight Software (cFS) for a Canadian SSA mission.</li>
+        <li>Integrated real-time sensor data streams and ran unit/integration testing in an ISO 8 cleanroom.</li>
+        <li>Applied uncertainty quantification for task scheduling and performance modelling in autonomous systems.</li>
+      </ul>
+      <span class="post-stack">C — Bash — Git — Docker</span>
+    </div>
+
+    <div class="post">
+      <div class="post-head">
+        <h3>Microfabrication Facility Assistant</h3>
+        <span class="post-when">May 2022 — Mar 2023</span>
+      </div>
+      <span class="post-org">York University Microfabrication Facility (YMF)</span>
+      <ul>
+        <li>Operated and maintained microfabrication tools (PECVD, MOCVD, PVD, plasma etch, e-beam evaporator, sputtering) with zero downtime.</li>
+        <li>Produced and inspected 100+ photomasks using laser plotting and optical microscopy for graduate research components.</li>
+        <li>Maintained lab safety and process reliability; trained and onboarded new researchers.</li>
+      </ul>
+      <span class="post-stack">Java — JavaScript</span>
+    </div>
+
+    <div class="post">
+      <div class="post-head">
+        <h3>Electrical Team Member — ESSENCE CubeSat</h3>
+        <span class="post-when">Oct 2021 — May 2022</span>
+      </div>
+      <span class="post-org">Electrical Educational Space Science and Engineering CubeSat Experiment</span>
+      <ul>
+        <li>Created schematics and layouts for a multi-layer PCB with SDRAM and FRAM chips.</li>
+        <li>Verified PCB RAM board pinouts and integrated with microcontrollers.</li>
+        <li>Researched and selected components to meet mission requirements.</li>
+      </ul>
+    </div>
+  </section>
   <section id="awards">
 
     <h2 class="sec-title">Awards &amp; funding</h2>
@@ -2727,5 +2712,6 @@
 
 </script>
 
+<script src="assets/navigation.js"></script>
 </body>
 </html>
