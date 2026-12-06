@@ -43,7 +43,6 @@ section:not(.research) { padding-block:clamp(34px,5vw,52px); }
 .pub-filter button { border-radius:4px; font-family:var(--display); letter-spacing:0; text-transform:none; }
 .pub-item { color:var(--ink); }
 #publications .pub-item h3 a { color:var(--navy); }
-.orbenv-alert summary { cursor:pointer; }
 .intro { padding:0; }
 .intro-grid { display:block; }
 #contact { background:var(--paper-2); color:var(--ink); }

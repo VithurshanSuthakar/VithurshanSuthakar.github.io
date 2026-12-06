@@ -56,7 +56,6 @@ The "orbital environment" strip reads from `data/spacetrack.json`, refreshed dai
 - Credentials live in two repository secrets, **`SPACETRACK_USER`** and **`SPACETRACK_PASS`** (Settings → Secrets and variables → Actions). The workflow passes them to `scripts/fetch_spacetrack.py` as environment variables; they never appear in the committed files.
 - The four published figures map from the API as: `active_payloads = ORBITAL_PAYLOAD_COUNT`, `debris = ORBITAL_DEBRIS_COUNT`, `total = ORBITAL_TOTAL_COUNT`, and `analyst_objects = total − payloads − debris` (matching the public page's "Analyst Objects").
 - **Failure is non-fatal by design.** If credentials are missing/rejected or Space-Track is unreachable, the script logs the reason, leaves the existing JSON untouched, and exits 0 — so the workflow stays green and the site keeps showing the last good snapshot. Run with `STRICT=1` locally if you want a hard failure while debugging: `STRICT=1 python scripts/fetch_spacetrack.py`.
-- The red advisory banner is only on the public HTML page (not the API), so the API path preserves whatever `alert` is already in the JSON rather than overwriting it. Edit `data/spacetrack.json` by hand to update the banner text.
 
 ## Live SSA section
 
