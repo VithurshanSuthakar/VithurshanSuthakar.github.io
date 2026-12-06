@@ -629,6 +629,18 @@
     box-shadow:0 14px 32px -20px rgba(23,37,54,.4);
   }
   .gt-map-wrap{ position:relative; }
+  .gt-photo{ margin:0; padding:14px; background:#172337; color:#dae5f4; }
+  .gt-photo:not([hidden]){ display:grid; grid-template-columns:40% 1fr; align-items:center; gap:12px; }
+  .gt-photo img{ width:100%; aspect-ratio:4/3; object-fit:contain; }
+  .gt-photo[data-mission="Swarm"] img{ object-fit:cover; aspect-ratio:1; }
+  .gt-photo figcaption{ font-size:.82rem; line-height:1.5; }
+  .gt-photo strong{ display:block; color:var(--mission-color); font-size:1.15rem; }
+  .gt-photo a{ color:inherit; text-decoration:underline; }
+  @media(min-width:800px){
+    .gt-panel:has(.gt-photo:not([hidden])){ display:grid; grid-template-columns:3fr 1fr; }
+    .gt-panel .gt-bar{ grid-column:1/-1; }
+    .gt-photo:not([hidden]){ grid-template-columns:minmax(0,1fr); align-content:center; }
+  }
   .gt-panel svg{ width:100%; height:auto; display:block; }
   .gt-clock{
     position:absolute; top:10px; right:12px;
@@ -1468,6 +1480,24 @@
         </svg>
         <span class="gt-clock" id="gt-clock"></span>
       </div>
+      <figure class="gt-photo" data-mission="CASSIOPE" hidden>
+        <img loading="lazy" referrerpolicy="no-referrer" src="https://www.asc-csa.gc.ca/images/recherche/tiles/e4619a4d-000f-4aee-b287-7e7db3c0cb2f.jpg" alt="3D illustration of CASSIOPE">
+        <figcaption><strong></strong>3D illustration<br>
+          <a href="https://www.asc-csa.gc.ca/eng/multimedia/search/image/4464">Canadian Space Agency</a>
+        </figcaption>
+      </figure>
+      <figure class="gt-photo" data-mission="Swarm" hidden>
+        <img loading="lazy" referrerpolicy="no-referrer" src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2012/02/swarm_satellites_in_iabg_cleanroom2/9825373-3-eng-GB/75674/image-thumb__75674__social_share/Swarm_satellites_in_IABG_cleanroom.b7dae0ed.jpg" alt="Swarm spacecraft in the IABG cleanroom">
+        <figcaption><strong></strong>Representative Swarm photo<br>
+          <a href="https://www.esa.int/ESA_Multimedia/Images/2012/02/Swarm_satellites_in_IABG_cleanroom2">ESA/P. Sebirot, 2012</a>
+        </figcaption>
+      </figure>
+      <figure class="gt-photo" data-mission="NEOSSat" hidden>
+        <img loading="lazy" referrerpolicy="no-referrer" src="https://www.asc-csa.gc.ca/images/satellites/neossat/neossat-v2-og.jpg" alt="3D illustration of NEOSSat">
+        <figcaption><strong></strong>3D illustration<br>
+          <a href="https://www.asc-csa.gc.ca/eng/satellites/neossat/">Canadian Space Agency</a>
+        </figcaption>
+      </figure>
       <div class="gt-bar">
         <div class="gt-legend" id="gt-legend"></div>
       </div>
@@ -2237,6 +2267,15 @@
         let sel = null;
         function select(o){
           if(picker) picker.value = String(o.id);
+          const mission = o.name.split(' ')[0];
+          document.querySelectorAll('.gt-photo').forEach(fig=>{
+            fig.hidden = fig.dataset.mission !== mission;
+            if(!fig.hidden){
+              fig.querySelector('strong').textContent = o.name;
+              fig.style.setProperty('--mission-color', o.color);
+              fig.querySelector('img').loading = 'eager';
+            }
+          });
           sel = o;
           drawTrack();
           paintInfo();

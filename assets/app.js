@@ -299,6 +299,15 @@
         let sel = null;
         function select(o){
           if(picker) picker.value = String(o.id);
+          const mission = o.name.split(' ')[0];
+          document.querySelectorAll('.gt-photo').forEach(fig=>{
+            fig.hidden = fig.dataset.mission !== mission;
+            if(!fig.hidden){
+              fig.querySelector('strong').textContent = o.name;
+              fig.style.setProperty('--mission-color', o.color);
+              fig.querySelector('img').loading = 'eager';
+            }
+          });
           sel = o;
           drawTrack();
           paintInfo();
