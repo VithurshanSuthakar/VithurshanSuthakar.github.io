@@ -109,8 +109,10 @@ html { scroll-padding-top:76px; }
 .destinations { position:absolute; right:16px; top:100%; width:min(460px,calc(100% - 32px)); display:grid; grid-template-columns:1fr 1fr; gap:0 16px; background:white; padding:12px 20px; border:1px solid var(--rule-2); box-shadow:0 12px 32px #203b5820; max-height:75vh; overflow:auto; }
 .profile-intro { padding-block:clamp(26px,4vw,52px) 24px; align-items:center; }
 .profile-bio { max-width:68ch; }
-.highlights { display:flex; flex-wrap:wrap; gap:8px 22px; padding-bottom:26px; }
-.highlights a,.expand-pubs { font:600 .94rem/1.5 var(--display); color:var(--rust-2); }
+.profile-links a { display:inline-flex; align-items:center; gap:.45em; min-height:36px; white-space:nowrap; }
+.profile-links svg { flex:none; }
+@media(max-width:540px){ .profile-links { display:grid; grid-template-columns:max-content max-content; gap:4px 20px; } }
+.expand-pubs { font:600 .94rem/1.5 var(--display); color:var(--rust-2); }
 .expand-pubs { padding:10px 16px; margin-top:16px; background:var(--paper-2); border:1px solid var(--rule-2); border-radius:5px; cursor:pointer; }
 #publications .pub-filter button { font-size:.91rem; padding:8px 10px; }
 #publications .pub-filter button.active { background:var(--navy); color:white; }
@@ -120,6 +122,6 @@ html { scroll-padding-top:76px; }
 @media(max-width:960px){ .site-index .primary { display:none; } }
 @media(max-width:370px){ .site-index .wrap>a:last-child { display:none; } }
 @media print {
-  .site-index,.highlights,.expand-pubs { display:none; }
+  .site-index,.expand-pubs { display:none; }
   #pub-list .pub-item { display:grid !important; }
 }
