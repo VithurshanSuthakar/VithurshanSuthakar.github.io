@@ -416,21 +416,13 @@
   }
 
   /* ---------- TEACHING LIST ---------- */
-  .course-list{ }
-  .course{
-    display:grid; grid-template-columns:11em 1fr; gap:20px;
-    padding:16px 0; border-top:1px solid var(--rule);
-  }
-  .course:first-child{ border-top:none; padding-top:0; }
-  .course-code{
-    font-family:var(--mono); font-size:12px; color:var(--rust);
-    letter-spacing:.04em; padding-top:2px; font-weight:500;
-  }
-  .course h3{ font-family:var(--display); font-size:1.05rem; font-weight:600; margin-bottom:6px; color:var(--navy); }
-  .course p{ color:var(--ink-soft); font-size:.92rem; }
-  @media (max-width:640px){
-    .course{ grid-template-columns:1fr; gap:6px; }
-  }
+  .course-list{ list-style:disc; padding-inline-start:1.4em; margin-top:1em; max-width:78ch; }
+  .course-list li{ break-inside:avoid; }
+  .course-list li + li{ margin-top:.85em; }
+  .course-list h3{ font:inherit; font-weight:600; line-height:1.4; margin:0; }
+  .course-code{ white-space:nowrap; }
+  .course-list p{ font-size:1rem; line-height:1.5; margin:.12em 0 0; }
+
 
   /* ---------- OUTREACH ---------- */
   .feature-block{
@@ -1546,100 +1538,35 @@
   </section>
   <section id="teaching">
     <h2 class="sec-title">Teaching</h2>
-    <p class="sec-intro">At York University, I’ve co-taught Payload Design, advised an engineering capstone team, developed a radar lab and worked as a graduate teaching assistant in science and engineering courses. I also serve in <a href="#service">graduate student leadership</a>.</p>
-    <div class="course-list">
-      <div class="course">
-        <span class="course-code">ESSE 4360<br>Fall 2026</span>
-        <div>
-          <h3>Payload Design · Course Director</h3>
-          <p>I co-taught York’s fourth-year Payload Design course. <a href="https://github.com/VithurshanSuthakar/esse4360-ai-notebooks">View the teaching notebooks</a>.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">ENG 4000</span>
-        <div>
-          <h3>Engineering Capstone Project Advisor</h3>
-          <p>I advised a team building a telescope-based Differential Image Motion Monitor (DIMM) to measure atmospheric seeing for satellite-to-ground optical communications. I guided telescope setup, image calibration and data analysis, and helped review the system design. The team placed in the top three at Lassonde Capstone Day and presented at the Canadian Space Agency in Quebec.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">ESSE 2030</span>
-        <div>
-          <h3>Geophysics and Space Science</h3>
-          <p>I developed a lab using the QM-RDK kit to teach frequency-modulated continuous-wave (FMCW) radar. I wrote the manual, safety procedures and assessment questions, and designed data tables and calculations for estimating range. I also graded labs, assignments and exams.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">NATS 1745</span>
-        <div>
-          <h3>Astronomy / History of Astronomy</h3>
-          <p>I helped students connect historical accounts of astronomy to observational evidence and graded quizzes, research projects and tests.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">NATS 1570</span>
-        <div>
-          <h3>Exploring the Solar System</h3>
-          <p>I helped students use observations from planetary missions to understand how the solar system formed and what we know about planets, moons and small bodies.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">NATS 1880</span>
-        <div>
-          <h3>Life Beyond Earth</h3>
-          <p>I led tutorials and assessments on astrobiology, planetary habitability and how to evaluate scientific claims.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">PHYS 1801</span>
-        <div>
-          <h3>Electricity, Magnetism, and Optics for Engineers</h3>
-          <p>I led tutorials and labs, guided engineering students through calculus-based physics problems and graded assessments.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">PHYS 2211</span>
-        <div>
-          <h3>Experimental Electromagnetism</h3>
-          <p>I taught second-year students to prototype circuits, use oscilloscopes and function generators, and visualize measurements. I graded their technical lab reports.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">PHYS 1422</span>
-        <div>
-          <h3>Physics with Life Science Applications</h3>
-          <p>I led tutorials and labs on electromagnetism, waves and optics, helped students apply these concepts to biology and graded tests.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">NATS 1750</span>
-        <div>
-          <h3>The Earth and Its Atmosphere</h3>
-          <p>I held office hours and graded assessments on geology, Earth systems and atmospheric science.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">ESSE 1012</span>
-        <div>
-          <h3>The Earth Environment</h3>
-          <p>I led in-person labs and graded reports on minerals, plate tectonics, geologic time, climate and planetary exploration.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">NATS 1795</span>
-        <div>
-          <h3>The Nature of Time</h3>
-          <p>I supported discussions and assessments on scientific and cultural views of time, from ancient timekeeping to relativity and cosmic time.</p>
-        </div>
-      </div>
-      <div class="course">
-        <span class="course-code">ENG 3000</span>
-        <div>
-          <h3>Professional Engineering Practice</h3>
-          <p>I graded assignments, exams and case studies on engineering ethics and law. I reviewed assessments one-on-one with students and led discussions on diversity and professional standards.</p>
-        </div>
-      </div>
-    </div>
+    <p>Course direction, capstone advising and graduate teaching assistantships at York University.</p>
+    <ul class="course-list">
+      <li><h3><span class="course-code">ESSE 4360</span> — Payload Design · Course Director</h3>
+        <p>Co-taught the fourth-year course in Fall 2026. <a href="https://github.com/VithurshanSuthakar/esse4360-ai-notebooks">Teaching notebooks</a></p></li>
+      <li><h3><span class="course-code">ENG 4000</span> — Engineering Capstone Project Advisor</h3>
+        <p>Advised a team building a telescope-based Differential Image Motion Monitor (DIMM) to measure atmospheric seeing. The team placed in the top three at Lassonde Capstone Day and presented at the Canadian Space Agency.</p></li>
+      <li><h3><span class="course-code">ESSE 2030</span> — Geophysics and Space Science</h3>
+        <p>Designed a lab on measuring distance with FMCW radar and wrote the lab manual.</p></li>
+      <li><h3><span class="course-code">NATS 1745</span> — Astronomy / History of Astronomy</h3>
+        <p>Graded astronomy research projects, quizzes and tests.</p></li>
+      <li><h3><span class="course-code">NATS 1570</span> — Exploring the Solar System</h3>
+        <p>Helped students interpret observations from planetary missions.</p></li>
+      <li><h3><span class="course-code">NATS 1880</span> — Life Beyond Earth</h3>
+        <p>Led tutorials on astrobiology and planetary habitability.</p></li>
+      <li><h3><span class="course-code">PHYS 1801</span> — Electricity, Magnetism, and Optics for Engineers</h3>
+        <p>Led calculus-based physics tutorials and labs for engineering students.</p></li>
+      <li><h3><span class="course-code">PHYS 2211</span> — Experimental Electromagnetism</h3>
+        <p>Taught students to build circuits and take measurements with oscilloscopes and function generators.</p></li>
+      <li><h3><span class="course-code">PHYS 1422</span> — Physics with Life Science Applications</h3>
+        <p>Led labs and tutorials on electromagnetism, waves and optics.</p></li>
+      <li><h3><span class="course-code">NATS 1750</span> — The Earth and Its Atmosphere</h3>
+        <p>Held office hours and graded assessments on geology and atmospheric science.</p></li>
+      <li><h3><span class="course-code">ESSE 1012</span> — The Earth Environment</h3>
+        <p>Led Earth science labs and graded lab reports.</p></li>
+      <li><h3><span class="course-code">NATS 1795</span> — The Nature of Time</h3>
+        <p>Supported discussions on timekeeping, relativity and cosmic time.</p></li>
+      <li><h3><span class="course-code">ENG 3000</span> — Professional Engineering Practice</h3>
+        <p>Graded engineering ethics and law case studies and reviewed assessments one-on-one with students.</p></li>
+    </ul>
   </section>
 
   <section id="service">
