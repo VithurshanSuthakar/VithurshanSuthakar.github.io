@@ -185,11 +185,6 @@
       .then(r=>{ if(!r.ok) throw 0; return r.json(); })
       .then(d=>{
         if(d.updated){ const el=document.getElementById('st-date'); if(el) el.textContent=d.updated; }
-        if(d.alert){
-          const t=document.getElementById('st-alert-text'); if(t) t.textContent=d.alert;
-        } else {
-          const a=document.getElementById('st-alert'); if(a) a.style.display='none';
-        }
         if(d.scoreboard){
           stNums.forEach(el=>{
             const v = d.scoreboard[el.dataset.key];

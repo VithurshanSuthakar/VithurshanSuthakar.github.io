@@ -34,13 +34,6 @@ def to_int(value) -> int:
         return 0
 
 
-def _existing_alert():
-    try:
-        return json.loads(OUT.read_text()).get("alert")
-    except Exception:
-        return None
-
-
 def main() -> int:
     user = os.environ.get("SPACETRACK_USER", "").strip()
     pwd = os.environ.get("SPACETRACK_PASS", "").strip()
@@ -96,7 +89,6 @@ def main() -> int:
             "debris": debris,
             "total": total,
         },
-        "alert": _existing_alert(),
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -560,16 +560,6 @@
   .orbenv-src .dot{ animation:livepulse 2.2s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce){ .orbenv-src .dot{ animation:none; } }
 
-  .orbenv-alert{
-    border:1px solid var(--rule-2); border-left:3px solid var(--rust);
-    background:var(--paper); padding:16px 20px; margin-bottom:26px;
-  }
-  .orbenv-alert .tag{
-    font-family:var(--mono); font-size:10.5px; color:var(--rust);
-    letter-spacing:.1em; text-transform:uppercase; font-weight:500;
-    display:block; margin-bottom:6px;
-  }
-  .orbenv-alert p{ color:var(--ink-soft); font-size:.93rem; line-height:1.6; }
 
   .orbenv-grid{
     display:grid; grid-template-columns:repeat(4, 1fr); gap:0;
@@ -1521,10 +1511,6 @@
         </span>
       </div>
 
-      <details class="orbenv-alert" id="st-alert">
-        <summary class="tag">Archived catalogue advisory</summary>
-        <p id="st-alert-text">U.S. Space Forces – Space (S4S) has confirmed the breakup of a Chinese Zhuque-2E rocket body launched from the Jiuquan Satellite Launch Center, China, on 9 June 2026, likely at 0847 UTC. Tracked pieces are being incorporated into routine conjunction assessment to support spaceflight safety; there are currently no threats to human spaceflight and analysis is ongoing.</p>
-      </details>
 
       <div class="orbenv-grid">
         <div>
@@ -2090,11 +2076,6 @@
       .then(r=>{ if(!r.ok) throw 0; return r.json(); })
       .then(d=>{
         if(d.updated){ const el=document.getElementById('st-date'); if(el) el.textContent=d.updated; }
-        if(d.alert){
-          const t=document.getElementById('st-alert-text'); if(t) t.textContent=d.alert;
-        } else {
-          const a=document.getElementById('st-alert'); if(a) a.style.display='none';
-        }
         if(d.scoreboard){
           stNums.forEach(el=>{
             const v = d.scoreboard[el.dataset.key];
