@@ -55,6 +55,11 @@
 
   function revealTarget(hash) {
     const target = document.getElementById(hash.slice(1));
+    const population = target?.closest('details#population');
+    if (population && !population.open) {
+      population.open = true;
+      target.scrollIntoView();
+    }
     const item = target?.closest('.pub-item');
     if (item && item.style.display === 'none') {
       filters.querySelector('[data-filter="' + item.dataset.type + '"]').click();
