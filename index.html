@@ -149,10 +149,6 @@
   .post li::before{
     content:'—'; position:absolute; left:0; color:var(--ink-faint);
   }
-  .post-stack{
-    font-family:var(--mono); font-size:11px; color:var(--ink-faint);
-    margin-top:10px; letter-spacing:.04em;
-  }
 
   /* ---------- PUBLICATIONS ---------- */
   .pub-filter{
@@ -334,7 +330,7 @@
   .recording { display:block; width:100%; max-width:560px; min-height:200px; aspect-ratio:16/9; border:0; margin:12px 0; background:#111; }
   @media print { .recording { display:none; } }
 </style>
-<link rel="stylesheet" href="assets/research.css?v=15">
+<link rel="stylesheet" href="assets/research.css?v=16">
 </head>
 <body>
 
@@ -404,12 +400,12 @@
   <article class="work">
     <figure>
       <a href="https://www.mdpi.com/1424-8220/26/1/179#sec2-sensors-26-00179"><img src="assets/rsonar-payload.webp" alt="RSONAR instrument, outlined in red, mounted on the Canadian Space Agency balloon gondola" width="820" height="476" loading="lazy" decoding="async"></a>
-      <figcaption>RSONAR on the CSA gondola before the 2022 flight. <a href="https://doi.org/10.3390/s26010179">Suthakar et al., Fig. 1</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; resized).</figcaption>
+      <figcaption>RSONAR before flight, 2022. <a href="https://doi.org/10.3390/s26010179">Suthakar et al., Fig. 1</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; resized).</figcaption>
     </figure>
     <div class="work-text">
       <p class="work-venue"><i>Sensors</i>, 2026</p>
       <h3>RSONAR: Looking for resident space objects from a balloon</h3>
-      <p>We flew a camera on a stratospheric balloon and used the flight images to test whether it could measure stars for pointing and pick out moving objects in the same field.</p>
+      <p>A balloon flight tested whether a star tracker could measure spacecraft pointing and detect moving objects in the same images.</p>
       <p class="work-links"><a href="https://doi.org/10.3390/s26010179">Paper</a></p>
     </div>
   </article>
@@ -421,7 +417,7 @@
     <div class="work-text">
       <p class="work-venue">Preprint and dataset, 2026</p>
       <h3>DUSTstreaks: Detecting satellite and debris streaks from a balloon</h3>
-      <p>We stacked images from the 2022 RSONAR balloon flight to study faint streaks left by objects in orbit. The benchmark includes 1,574 annotated streaks across 203 transits in 625 stacked images, and compares four detection models on the same dataset.</p>
+      <p>A benchmark of 625 stacked RSONAR flight images with 1,574 annotated streaks, comparing four detection models.</p>
       <p class="work-links"><a href="https://vithurshansuthakar.github.io/DUSTstreaks/">Project page</a><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7208254">Read the preprint</a><a href="https://doi.org/10.5281/zenodo.25406188">Open dataset (v2)</a></p>
     </div>
   </article>
@@ -455,7 +451,6 @@
           <h3><a href="https://doi.org/10.5140/JASS.2026.43.4.181">Recent Advances in Space-Based Space Situational Awareness (SB-SSA): A Review</a></h3>
           <p class="authors"><span class="me">Suthakar, V.</span>, Humphries, C., Lee, R.S.K.</p>
           <p class="venue">Journal of Astronomy and Space Sciences, 43(4), 181–194, 2026</p>
-          <p><a href="https://www.janss.kr/archive/view_article?pid=jass-43-4-181">Open access full text</a></p>
         </div>
       </li>
 
@@ -468,7 +463,6 @@
           <h3><a href="https://doi.org/10.3390/s26206400">Initial Orbit Determination of Low-Earth-Orbiting Objects Using Multi-Site Space-Based Optical Observations</a></h3>
           <p class="authors">Veltri, M., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
           <p class="venue">Sensors, 26(20), 6400, 2026</p>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/b5969fe161f3ddd556b1079fb65976f516934b2e" aria-label="0 citations on Semantic Scholar">0 citations</a></p>
         </div>
       </li>
 
@@ -481,7 +475,6 @@
           <h3><a href="https://doi.org/10.3390/aerospace13070607">Space Situational Awareness in Very Low Earth Orbit for Re-entry Object Monitoring</a></h3>
           <p class="authors">Huang, R., Lee, R.S.K., Veltri, M., <span class="me">Suthakar, V.</span>, Porras-Hermoso, A.</p>
           <p class="venue">Aerospace, vol. 13, no. 7, article 607, 2026</p>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/4d219a224084c48541f2f5050d75eac123f14141" aria-label="0 citations on Semantic Scholar">0 citations</a></p>
         </div>
       </li>
 
@@ -546,8 +539,12 @@
         <div class="pub-main">
           <h3><a href="https://doi.org/10.1016/j.asr.2025.08.006">OrbitTrack: Advanced RSO Detection and Tracking from Wide Field-of-View On-Orbit Images</a></h3>
           <p class="authors">Jeong, Y., <span class="me">Suthakar, V.</span>, Qashoa, R., Sohn, G., Lee, R.S.K.</p>
-          <p class="venue">Advances in Space Research, 76(8), 4387–4400, 2025 · <a href="https://www.youtube.com/watch?v=-4gGGCjAy8U">Watch the OrbitTrack demo on YouTube</a></p>
-          <iframe class="recording" src="https://www.youtube-nocookie.com/embed/-4gGGCjAy8U" id="orbittrack-demo" title="OrbitTrack demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <p class="venue">Advances in Space Research, 76(8), 4387–4400, 2025</p>
+          <details class="media-disclosure" id="orbittrack-recording">
+            <summary>Watch OrbitTrack demo</summary>
+            <iframe class="recording" data-src="https://www.youtube-nocookie.com/embed/-4gGGCjAy8U" id="orbittrack-demo" title="OrbitTrack demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <p><a href="https://www.youtube.com/watch?v=-4gGGCjAy8U">Open on YouTube</a></p>
+          </details>
           <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/04176220cbbd9e29ed797cc5171ae8de333a330d" aria-label="5 citations on Semantic Scholar">5 citations</a></p>
         </div>
       </li>
@@ -794,33 +791,23 @@
       <li><h3><span class="course-code">ESSE 4360</span> — Payload Design <span class="course-role">Course Director</span></h3>
         <p>Co-taught Fall 2026. <a href="https://github.com/VithurshanSuthakar/esse4360-ai-notebooks">Teaching notebooks</a></p></li>
       <li><h3><span class="course-code">ENG 4000</span> — Engineering Capstone Project Advisor</h3>
-        <p>Advised a team building a telescope-based Differential Image Motion Monitor (DIMM) to measure atmospheric seeing. The team placed in the top three at Lassonde Capstone Day and presented at the Canadian Space Agency.</p></li>
+        <p>Advised a team developing a telescope-based atmospheric seeing monitor. The team placed in the top three at Lassonde Capstone Day and presented at the Canadian Space Agency.</p></li>
       <li><h3><span class="course-code">ESSE 2030</span> — Geophysics and Space Science</h3>
         <p>Designed a lab on measuring distance with FMCW radar and wrote the lab manual.</p></li>
     </ul>
     <details class="teaching-detail" id="teaching-assistantships">
       <summary>Other teaching assistantships (10)</summary>
       <ul class="course-list">
-      <li><h3><span class="course-code">NATS 1745</span> — Astronomy / History of Astronomy</h3>
-        <p>Graded astronomy research projects, quizzes and tests.</p></li>
-      <li><h3><span class="course-code">NATS 1570</span> — Exploring the Solar System</h3>
-        <p>Helped students interpret observations from planetary missions.</p></li>
-      <li><h3><span class="course-code">NATS 1880</span> — Life Beyond Earth</h3>
-        <p>Led tutorials on astrobiology and planetary habitability.</p></li>
-      <li><h3><span class="course-code">PHYS 1801</span> — Electricity, Magnetism, and Optics for Engineers</h3>
-        <p>Led calculus-based physics tutorials and labs for engineering students.</p></li>
-      <li><h3><span class="course-code">PHYS 2211</span> — Experimental Electromagnetism</h3>
-        <p>Taught students to build circuits and take measurements with oscilloscopes and function generators.</p></li>
-      <li><h3><span class="course-code">PHYS 1422</span> — Physics with Life Science Applications</h3>
-        <p>Led labs and tutorials on electromagnetism, waves and optics.</p></li>
-      <li><h3><span class="course-code">NATS 1750</span> — The Earth and Its Atmosphere</h3>
-        <p>Held office hours and graded assessments on geology and atmospheric science.</p></li>
-      <li><h3><span class="course-code">ESSE 1012</span> — The Earth Environment</h3>
-        <p>Led Earth science labs and graded lab reports.</p></li>
-      <li><h3><span class="course-code">NATS 1795</span> — The Nature of Time</h3>
-        <p>Supported discussions on timekeeping, relativity and cosmic time.</p></li>
-      <li><h3><span class="course-code">ENG 3000</span> — Professional Engineering Practice</h3>
-        <p>Graded engineering ethics and law case studies and reviewed assessments one-on-one with students.</p></li>
+      <li><h3><span class="course-code">NATS 1745</span> — Astronomy / History of Astronomy</h3></li>
+      <li><h3><span class="course-code">NATS 1570</span> — Exploring the Solar System</h3></li>
+      <li><h3><span class="course-code">NATS 1880</span> — Life Beyond Earth</h3></li>
+      <li><h3><span class="course-code">PHYS 1801</span> — Electricity, Magnetism, and Optics for Engineers</h3></li>
+      <li><h3><span class="course-code">PHYS 2211</span> — Experimental Electromagnetism</h3></li>
+      <li><h3><span class="course-code">PHYS 1422</span> — Physics with Life Science Applications</h3></li>
+      <li><h3><span class="course-code">NATS 1750</span> — The Earth and Its Atmosphere</h3></li>
+      <li><h3><span class="course-code">ESSE 1012</span> — The Earth Environment</h3></li>
+      <li><h3><span class="course-code">NATS 1795</span> — The Nature of Time</h3></li>
+      <li><h3><span class="course-code">ENG 3000</span> — Professional Engineering Practice</h3></li>
       </ul>
     </details>
   </section>
@@ -836,8 +823,8 @@
       </div>
       <div class="communication-content">
         <h4>Making Space: Signals and Noise</h4>
-        <p><strong>Technical lead</strong> for Shane Ackerley’s interactive installation. I led the setup and testing of the live event-camera system, which let visitors see their phone flashlight movements on screen in real time.</p><p>Presented by Arts Etobicoke in partnership with Humber Polytechnic at the Humber Cultural Hub. <a href="https://shaneackerley.com/artwork/signals-and-noise/">Photos and recordings on Shane Ackerley’s site</a>.</p>
-        <div class="gallery outreach-gallery " role="group" aria-label="Signals and Noise at Nuit Blanche Toronto">
+        <p><strong>Technical lead</strong> for Shane Ackerley’s interactive installation, integrating a live event camera that displayed visitors’ flashlight movements in real time.</p><p>Presented by Arts Etobicoke in partnership with Humber Polytechnic at the Humber Cultural Hub. <a href="https://shaneackerley.com/artwork/signals-and-noise/">Photos and recordings on Shane Ackerley’s site</a>.</p>
+        <div class="gallery outreach-gallery outreach-paired" role="group" aria-label="Signals and Noise at Nuit Blanche Toronto">
 <figure class="figure">
         <img src="https://shaneackerley.com/images/signals-and-noise-images/signals-noise-11.JPG" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="A visitor silhouetted against a live projection of their outline.">
         <figcaption>Live event-camera projection</figcaption>
@@ -846,11 +833,16 @@
         <img src="https://shaneackerley.com/images/signals-and-noise-images/signals-noise-1.JPG" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="A visitor faces a grid of bulbs with a bright light near the centre.">
         <figcaption>Light panel</figcaption>
       </figure>
+</div>
+        <details class="media-disclosure gallery-disclosure">
+          <summary>Show one more photo</summary>
+          <div class="gallery outreach-gallery outreach-single" role="group" aria-label="Additional project photos">
 <figure class="figure">
         <img src="https://shaneackerley.com/images/signals-and-noise-images/signals-noise-9.JPG" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="A hand slides a paper card into a green time clock.">
         <figcaption>Time clock</figcaption>
       </figure>
-</div>
+          </div>
+        </details>
       </div>
     </article>
 <article class="feature-block communication-item">
@@ -860,7 +852,7 @@
       </div>
       <div class="communication-content">
         <h4>The Life Cycle of Celestial Objects, Pts. 1 &amp; 2</h4>
-        <p>Coordinated collaborations between York’s Nanosatellite Research Laboratory and artists, developed interactive exhibits including the “Circuit Board Graveyard,” and facilitated public workshops and panels on art, science, and space exploration.</p>
+        <p>Coordinated collaborations with artists, developed interactive exhibits including the “Circuit Board Graveyard,” and facilitated public workshops and panels.</p>
         <div class="gallery outreach-gallery outreach-single" role="group" aria-label="The Life Cycle of Celestial Objects">
 <figure class="figure">
         <img loading="lazy" decoding="async" width="1600" height="1205" src="assets/mcintosh-mural.jpg" alt="Installing an interactive constellation mural with embedded circuit boards for the McIntosh Gallery exhibit at Western University">
@@ -886,12 +878,16 @@
         <figcaption>"Satellites &amp; Us" presentation with satellite models.</figcaption>
       </figure>
 <figure class="figure">
-        <img loading="lazy" decoding="async" width="1600" height="1200" src="assets/feedback-session.jpg" alt="Leading a feedback session with attendees after the theatre-level Satellites and You presentation">
-        <figcaption>Leading the audience feedback session.</figcaption>
-      </figure>
-<figure class="figure">
         <img loading="lazy" decoding="async" width="1600" height="1205" src="assets/science-centre-revisit.jpg" alt="Returning to the Ontario Science Centre to display the flown payload alongside the engraved message plate for visiting children">
         <figcaption>The flown payload and engraved message plate.</figcaption>
+      </figure>
+</div>
+        <details class="media-disclosure gallery-disclosure">
+          <summary>Show two more photos</summary>
+          <div class="gallery outreach-gallery outreach-paired" role="group" aria-label="Additional project photos">
+<figure class="figure">
+        <img loading="lazy" decoding="async" width="1600" height="1200" src="assets/feedback-session.jpg" alt="Leading a feedback session with attendees after the theatre-level Satellites and You presentation">
+        <figcaption>Leading the audience feedback session.</figcaption>
       </figure>
 <figure class="figure message-plate">
       <img loading="lazy" decoding="async" width="2000" height="2077" src="assets/signatures.jpg" alt="A dense grid of handwritten notes, drawings, and signatures submitted by Ontario Science Centre visitors for a near-space payload">
@@ -899,7 +895,8 @@
         Visitor messages for one of Prof. Lee’s nanosatellite missions.
       </figcaption>
     </figure>
-</div>
+          </div>
+        </details>
       </div>
     </article>
 <article class="feature-block communication-item">
@@ -928,7 +925,6 @@
       </div>
       <div class="communication-content">
         <h4>Space Situational Awareness &amp; Sustainability</h4>
-        <p>Guest seminar for Students for the Exploration and Development of Space.</p>
 
       </div>
     </article>
@@ -939,10 +935,9 @@
       </div>
       <div class="communication-content">
         <h4>Stratospheric Based Space Situational Awareness</h4>
-        <p>Invited talk at York University.</p>
-        <details class="communication-video" id="aico-recording">
+        <details class="media-disclosure" id="aico-recording">
           <summary>Watch recording</summary>
-          <iframe class="recording" src="https://www.youtube-nocookie.com/embed/k1ntpUxbOgM?start=240" id="york-aico-talk" title="York AICO TeleTube invited talk from 4:00" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <iframe class="recording" data-src="https://www.youtube-nocookie.com/embed/k1ntpUxbOgM?start=240" id="york-aico-talk" title="York AICO TeleTube invited talk from 4:00" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
           <p><a href="https://www.youtube.com/watch?v=k1ntpUxbOgM&amp;t=240s">Open on YouTube from 4:00</a></p>
         </details>
 
@@ -980,18 +975,14 @@
 
     <div class="post">
       <div class="post-head">
-        <h3>Software Engineer — C++ &amp; Python</h3>
+        <h3>Software Engineer</h3>
         <span class="post-when">May 2022 — present</span>
       </div>
       <span class="post-org">York University, RSONAR Stratospheric Balloon Missions</span>
       <ul>
-        <li>Designed and tested payload systems for high-altitude SSA missions, focused on sensor integration and autonomous operation.</li>
-        <li>Built image processing pipelines analyzing 300,000+ space-based images for RSO detection and characterization.</li>
-        <li>Performed sensor interfacing, hardware integration, and environmental (thermal/vacuum) testing.</li>
-        <li>Implemented orbital modelling and coordinate transformations (ECI, ECEF, quaternions) for RSOs and observer reference frames.</li>
-        <li>Ran flight simulations and optimized system parameters for imaging performance and reliability.</li>
+        <li>Designed and tested balloon-borne optical payloads for space situational awareness.</li>
+        <li>Developed image-processing software for detecting and characterizing resident space objects.</li>
       </ul>
-      <span class="post-stack">Python — C++ — OpenCV — CUDA</span>
     </div>
 
     <div class="post">
@@ -999,14 +990,11 @@
         <h3>Science Lead — ESA BEXUS</h3>
         <span class="post-when">Oct 2024 — May 2025</span>
       </div>
-      <span class="post-org">Proposed via REXUS/BEXUS Workshop, ESA</span>
+      <span class="post-org">ESA REXUS/BEXUS programme</span>
       <ul>
-        <li>Proposed the ESA BEXUS experiment based on my master's SSA research, selected at ESA's REXUS/BEXUS Workshop.</li>
-        <li>Designed a stratospheric payload using optical and infrared sensors for RSO brightness characterization above 25 km altitude.</li>
-        <li>Led STK-based performance simulations and sensor trade studies — tracking duration, SNR, spatial resolution.</li>
-        <li>Presented pre-flight simulations at the 9th European Conference on Space Debris, including data fusion with ESA DISCOS, GCAT, and public SSA catalogues.</li>
+        <li>Led the design of an optical and infrared payload selected at ESA’s REXUS/BEXUS Workshop.</li>
+        <li>Presented pre-flight simulations at the European Conference on Space Debris.</li>
       </ul>
-      <span class="post-stack">Python — STK</span>
     </div>
 
     <div class="post">
@@ -1016,12 +1004,9 @@
       </div>
       <span class="post-org">Magellan Aerospace</span>
       <ul>
-        <li>Performed pre-mission design analysis in AGI STK to assess orbital access and coverage for a SAR satellite constellation.</li>
-        <li>Developed firmware for multi-sensor payloads using NASA Core Flight Software (cFS) for a Canadian SSA mission.</li>
-        <li>Integrated real-time sensor data streams and ran unit/integration testing in an ISO 8 cleanroom.</li>
-        <li>Applied uncertainty quantification for task scheduling and performance modelling in autonomous systems.</li>
+        <li>Developed flight software for multi-sensor payloads.</li>
+        <li>Integrated sensor data and tested software in an ISO 8 cleanroom.</li>
       </ul>
-      <span class="post-stack">C — Bash — Git — Docker</span>
     </div>
 
     <div class="post">
@@ -1031,11 +1016,8 @@
       </div>
       <span class="post-org">York University Microfabrication Facility (YMF)</span>
       <ul>
-        <li>Operated and maintained microfabrication tools (PECVD, MOCVD, PVD, plasma etch, e-beam evaporator, sputtering) with zero downtime.</li>
-        <li>Produced and inspected 100+ photomasks using laser plotting and optical microscopy for graduate research components.</li>
-        <li>Maintained lab safety and process reliability; trained and onboarded new researchers.</li>
+        <li>Operated microfabrication tools, produced photomasks and trained lab users.</li>
       </ul>
-      <span class="post-stack">Java — JavaScript</span>
     </div>
 
     <div class="post">
@@ -1045,9 +1027,7 @@
       </div>
       <span class="post-org">Electrical Educational Space Science and Engineering CubeSat Experiment</span>
       <ul>
-        <li>Created schematics and layouts for a multi-layer PCB with SDRAM and FRAM chips.</li>
-        <li>Verified PCB RAM board pinouts and integrated with microcontrollers.</li>
-        <li>Researched and selected components to meet mission requirements.</li>
+        <li>Designed and verified CubeSat PCB layouts.</li>
       </ul>
     </div>
   </section>
@@ -1172,6 +1152,6 @@
 
 </script>
 
-<script src="assets/navigation.js?v=18"></script>
+<script src="assets/navigation.js?v=19"></script>
 </body>
 </html>

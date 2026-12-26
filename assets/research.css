@@ -85,8 +85,8 @@ section:not(.research) { padding-block:var(--s6); border-bottom:1px solid var(--
 .post { padding-block:var(--s4); }
 .post-head { gap:var(--s1) var(--s4); }
 .post-head h3,.feature-block h3 { font-size:1.05rem; }
-.post-when,.post-stack,.press-item .src,.award-item .when,footer { font-family:var(--display); letter-spacing:0; text-transform:none; }
-.post-when,.post-stack,.press-item .src,.award-item .when { font-size:.85rem; color:var(--ink-faint); }
+.post-when,.press-item .src,.award-item .when,footer { font-family:var(--display); letter-spacing:0; text-transform:none; }
+.post-when,.press-item .src,.award-item .when { font-size:.85rem; color:var(--ink-faint); }
 .post ul { list-style:disc; padding-left:1.15rem; }
 .post li { padding-left:0; }
 .post li::before { content:none; }
@@ -178,11 +178,17 @@ footer { padding-block:var(--s5); font-size:.83rem; }
 .outreach-gallery.outreach-paired { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .outreach-gallery.outreach-single { grid-template-columns:minmax(0,360px); }
 .outreach-gallery .message-plate img { width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:white; }
-.communication-video { margin-top:var(--s3); }
-.communication-video summary { cursor:pointer; font-weight:600; color:var(--navy); padding-block:var(--s2); }
+.media-disclosure { margin-top:var(--s3); }
+.media-disclosure summary { cursor:pointer; font-weight:600; color:var(--navy); padding-block:var(--s2); }
 .communication-group .press-list { margin-top:var(--s2); }
 @media(max-width:680px) {
   .communication-item { grid-template-columns:minmax(0,1fr); gap:var(--s2); }
   .communication-content .outreach-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .communication-content .outreach-gallery.outreach-single { grid-template-columns:minmax(0,1fr); }
 }
+
+.media-disclosure[open] summary { margin-bottom:var(--s2); }
+.media-disclosure iframe:not([src]) { display:none; }
+.gallery-disclosure .outreach-gallery { margin-top:var(--s2); }
+
+.teaching-detail .course-list li + li { margin-top:var(--s2); }

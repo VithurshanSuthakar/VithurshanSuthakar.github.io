@@ -129,6 +129,17 @@
     });
   }
 
+  // Third-party videos load only on explicit disclosure and stop when closed.
+  document.querySelectorAll('.media-disclosure iframe[data-src]').forEach(frame => {
+    const detail = frame.closest('details');
+    const sync = () => {
+      if (detail.open && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
+      else if (!detail.open && frame.hasAttribute('src')) frame.removeAttribute('src');
+    };
+    detail.addEventListener('toggle',sync);
+    sync();
+  });
+
   // Rows opt into a primary link for unused whitespace, without intercepting
   // actual links, controls, modifier clicks or a text selection.
   document.querySelectorAll('.pub-item,.press-item').forEach(row => {
