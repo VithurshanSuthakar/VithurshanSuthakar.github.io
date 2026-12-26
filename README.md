@@ -8,7 +8,7 @@ Static site with no build step. `index.html` contains the content and demos, wit
 
 ```
 .
-├── index.html      # the entire site (HTML + CSS + JS, self-contained)
+├── index.html      # page content and interactive demo logic
 ├── 404.html        # custom not-found page in the same style
 ├── assets/         # photos (pre-optimized for web)
 ├── .nojekyll       # tells GitHub Pages to skip Jekyll processing
@@ -37,7 +37,7 @@ Static site with no build step. `index.html` contains the content and demos, wit
 
 Everything lives in `index.html`:
 
-- **Selected projects** — update the three featured cards in `#research`. Use attributed observation imagery or hardware photos, and distinguish flight results from pre-flight work.
+- **Selected projects** — update the three featured research entries in `#research`. Use attributed observation imagery or hardware photos, and distinguish flight results from pre-flight work.
   The DUST thumbnail is resized from the [DUST project annotation figure](https://vithurshansuthakar.github.io/DUST/). The RSONAR photograph is Fig. 1 from Suthakar et al., Sensors 26(1), 179 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), resized for the web.
 - **Publications** — add a `<li class="pub-item" data-type="journal|proceedings|conference|preprint|dataset|thesis">` block inside `#pub-list`. The filter buttons pick up `data-type` automatically.
 - **Experience / Teaching / Awards** — copy an existing `.post`, `.course`, or `.award-item` block.
@@ -46,7 +46,7 @@ Everything lives in `index.html`:
 ## Notes
 
 - Social-preview (`og:`) and canonical URLs in `<head>` point to `https://vithurshansuthakar.github.io/` — update if you ever attach a custom domain (also add a `CNAME` file containing the domain).
-- Interactive touches (orbit animation, scroll reveals, photo lightbox, scrollspy nav) automatically switch off for visitors with reduced-motion enabled.
+- The photo viewer uses a native dialog. The streak simulation and population history animate only on request and respect reduced-motion settings. Publication filters restore from the URL (for example, `?publications=journal#publications`).
 - The page has a print stylesheet, so **Ctrl/Cmd-P** produces a clean CV-style printout.
 
 ## Live Space-Track scoreboard
@@ -59,13 +59,15 @@ The "orbital environment" strip reads from `data/spacetrack.json`, refreshed dai
 
 ## Live SSA section
 
-Section II renders three in-browser demonstrations:
+The portfolio contains three interactive demonstrations:
 
 - **Live ground tracks** — `data/tles.json` (refreshed daily by the same workflow, from CelesTrak) propagated client-side with SGP4 via a vendored copy of [satellite.js](https://github.com/shashwatak/satellite-js) v5 (`assets/vendor/satellite.min.js`, MIT). The map shows CASSIOPE, Swarm A, B and C, and NEOSSat. To change the object set, edit `TARGETS` in `scripts/fetch_tles.py`.
 - **Streak-detection demo** — pure canvas simulation, no data dependencies.
-- **Population timeline** — approximate historical counts hard-coded in `index.html` (search `POPULATION TIMELINE`); update the 2026 endpoint if the scoreboard moves significantly.
+- **Population timeline** — approximate historical counts hard-coded in `index.html` (search `POPULATION TIMELINE`); the 2026 readout uses the dated scoreboard snapshot.
 
 ## Journal figure sources and licenses
+
+- [Recent Advances in Space-Based Space Situational Awareness (SB-SSA): A Review](https://doi.org/10.5140/JASS.2026.43.4.181), [Figure 1](https://www.janss.kr/journal/jass/jass-43-4/gif/jass-43-4-181-g1.gif), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), original GIF served locally so the figure does not depend on a cross-site image request.
 
 - <a href="https://doi.org/10.3390/s26206400">Initial Orbit Determination of Low-Earth-Orbiting Objects Using Multi-Site Space-Based Optical Observations</a> · Figure 3 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web
 - <a href="https://doi.org/10.3390/aerospace13070607">Space Situational Awareness in Very Low Earth Orbit for Re-entry Object Monitoring</a> · Figure 2 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · resized for web

@@ -93,9 +93,6 @@
 
   body{
     background-color:var(--paper);
-    background-image:
-      radial-gradient(circle at 1px 1px, rgba(36,62,91,0.04) 1px, transparent 0);
-    background-size:22px 22px;
     color:var(--ink);
     font-family:var(--serif);
     font-size:16.5px;
@@ -114,198 +111,6 @@
 
   img{ max-width:100%; height:auto; display:block; }
 
-  /* ---------- HERO ---------- */
-  .hero{
-    background:linear-gradient(165deg, #203b58 0%, #315473 50%, #294764 100%);
-    color:var(--cream);
-    position:relative;
-    overflow:hidden;
-  }
-  .hero::before{
-    /* scattered stars */
-    content:'';
-    position:absolute; inset:0;
-    background-image:
-      radial-gradient(1.5px 1.5px at 8% 18%, rgba(255,255,255,.55), transparent),
-      radial-gradient(1px 1px at 22% 64%, rgba(255,255,255,.4), transparent),
-      radial-gradient(1.5px 1.5px at 38% 12%, rgba(255,255,255,.5), transparent),
-      radial-gradient(1px 1px at 52% 78%, rgba(255,255,255,.35), transparent),
-      radial-gradient(1.5px 1.5px at 68% 30%, rgba(255,255,255,.5), transparent),
-      radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,.4), transparent),
-      radial-gradient(1.5px 1.5px at 92% 22%, rgba(255,255,255,.5), transparent),
-      radial-gradient(1px 1px at 14% 88%, rgba(255,255,255,.35), transparent),
-      radial-gradient(1.5px 1.5px at 60% 92%, rgba(255,255,255,.4), transparent),
-      radial-gradient(1px 1px at 88% 84%, rgba(255,255,255,.3), transparent);
-    pointer-events:none;
-  }
-
-  .hero-top{
-    display:flex; justify-content:space-between; align-items:center; gap:24px;
-    flex-wrap:wrap;
-    padding:24px 0;
-    border-bottom:1px solid rgba(255,255,255,.12);
-    position:relative; z-index:2;
-  }
-  .hero-mark{
-    font-family:var(--mono); font-size:12px; letter-spacing:.12em;
-    text-transform:uppercase; color:rgba(234,243,255,.95);
-    font-weight:500;
-  }
-  .hero-top nav{
-    display:flex; gap:24px; flex-wrap:wrap;
-    font-family:var(--mono); font-size:12px; letter-spacing:.05em;
-  }
-  .hero-top nav a{
-    color:rgba(234,243,255,.92); text-decoration:none;
-    text-transform:uppercase; font-weight:500;
-  }
-  .hero-top nav a:hover{ color:var(--gold); }
-
-  .menu-btn{
-    display:none;
-    background:none; border:1px solid rgba(234,243,255,.35);
-    color:rgba(234,243,255,.85); border-radius:3px;
-    font-family:var(--mono); font-size:11px; letter-spacing:.1em;
-    text-transform:uppercase; padding:7px 14px; cursor:pointer;
-  }
-  .menu-btn:hover{ border-color:var(--gold); color:var(--gold); }
-
-  .hero-main{
-    position:relative; z-index:2;
-    padding:64px 0 56px;
-    display:grid; grid-template-columns:1.3fr 1fr; gap:48px;
-    align-items:center;
-  }
-  .hero-main h1{
-    font-family:var(--display); font-weight:700;
-    font-size:clamp(2.4rem, 5.5vw, 4.1rem);
-    line-height:1.1; letter-spacing:-.02em;
-    color:#fff;
-    margin-bottom:22px;
-  }
-  .hero-main h1 em{
-    font-style:italic; color:var(--gold);
-  }
-  .hero-main .lede{
-    color:rgba(234,243,255,.82);
-    font-size:1.08rem;
-    max-width:48ch;
-    margin-bottom:28px;
-  }
-  .hero-main .lede strong{ color:#fff; font-weight:600; }
-
-  .hero-tags{
-    display:flex; flex-wrap:wrap; gap:10px;
-    font-family:var(--mono); font-size:12px; letter-spacing:.04em;
-  }
-  .hero-tags span{
-    border:1px solid rgba(234,243,255,.25);
-    color:rgba(234,243,255,.85);
-    padding:6px 13px; border-radius:3px;
-    text-transform:uppercase;
-  }
-
-  .hero-art{ width:100%; }
-  .hero-art svg{ width:100%; height:auto; display:block; }
-
-  @media (max-width:840px){
-    .hero-main{ grid-template-columns:1fr; gap:32px; }
-    .hero-art{ max-width:280px; margin:0 auto; }
-    .menu-btn{ display:inline-block; }
-    .hero-top nav{
-      display:none;
-      width:100%; flex-direction:column; gap:14px;
-      padding-top:16px; border-top:1px solid rgba(255,255,255,.12);
-    }
-    .hero-top nav.open{ display:flex; }
-  }
-
-  /* ---------- IDENTITY STRIP (below hero) ---------- */
-  .idstrip{
-    background:var(--cream);
-    border-bottom:1px solid var(--rule-2);
-  }
-  .idstrip .wrap{
-    display:grid; grid-template-columns:repeat(4, 1fr);
-    gap:0;
-  }
-  .idstrip dl{
-    padding:22px 24px; border-right:1px solid var(--rule);
-  }
-  .idstrip dl:last-child{ border-right:none; }
-  .idstrip dt{
-    font-family:var(--mono); font-size:10.5px; color:var(--ink-faint);
-    text-transform:uppercase; letter-spacing:.1em; margin-bottom:6px;
-  }
-  .idstrip dd{
-    font-size:.92rem; color:var(--ink); font-weight:600;
-    font-family:var(--serif);
-  }
-  @media (max-width:760px){
-    .idstrip .wrap{ grid-template-columns:repeat(2, 1fr); }
-    .idstrip dl{ border-bottom:1px solid var(--rule); }
-    .idstrip dl:nth-child(2n){ border-right:none; }
-  }
-
-  /* ---------- TOC (simple inline rule) ---------- */
-  .toc{
-    border-bottom:1px solid var(--rule);
-    padding:14px 0;
-    display:none;
-  }
-  .toc .wrap{
-    display:flex; gap:28px; flex-wrap:wrap;
-    font-family:var(--mono); font-size:12.5px; letter-spacing:.04em;
-  }
-  .toc a{ color:var(--ink-soft); text-decoration:none; }
-  .toc a:hover{ color:var(--accent); text-decoration:underline; }
-  .toc .roman{ color:var(--ink-faint); margin-right:6px; }
-
-  /* ---------- INTRO ---------- */
-  .intro{ padding:64px 0 64px; }
-  .intro-grid{
-    display:grid; grid-template-columns:1fr 240px; gap:52px;
-  }
-  .intro h2{
-    font-family:var(--display); font-weight:700;
-    font-size:clamp(1.6rem, 3.6vw, 2.3rem);
-    line-height:1.3; margin-bottom:22px;
-    max-width:24ch;
-    color:var(--navy);
-  }
-  .intro p{ color:var(--ink-soft); max-width:62ch; margin-bottom:14px; }
-  .intro p strong{ color:var(--ink); font-weight:600; }
-
-  .portrait{
-    border:1px solid var(--rule-2);
-    padding:8px;
-    background:#fff;
-    box-shadow:0 12px 28px -16px rgba(23,37,54,.35);
-  }
-  .portrait img{ filter:sepia(.1) contrast(1.03); }
-  .portrait-cap{
-    font-family:var(--mono); font-size:10.5px; color:var(--ink-faint);
-    letter-spacing:.06em; text-transform:uppercase;
-    margin-top:10px; text-align:center;
-  }
-
-  @media (max-width:760px){
-    .intro-grid{ grid-template-columns:1fr; }
-    .portrait{ width:160px; }
-  }
-
-  .fact-line{
-    display:flex; flex-wrap:wrap; gap:6px 0;
-    font-family:var(--mono); font-size:13px; color:var(--ink-soft);
-    margin:26px 0 0; padding-top:18px; border-top:1px solid var(--rule);
-  }
-  .fact-line dt{
-    color:var(--rust); text-transform:uppercase; letter-spacing:.06em;
-    font-size:11px; width:120px; flex-shrink:0; font-weight:500;
-  }
-  .fact-line dd{ margin:0 0 8px 0; width:calc(100% - 120px); }
-  .fact-line > div{ display:flex; width:100%; }
-
   /* ---------- SECTION SCAFFOLD ---------- */
   section{ padding:56px 0; border-bottom:1px solid var(--rule); }
   section:last-of-type{ border-bottom:none; }
@@ -322,26 +127,6 @@
     margin-bottom:32px;
   }
   .sec-intro{ color:var(--ink-soft); max-width:68ch; margin:-8px 0 30px; font-size:.97rem; }
-
-  /* ---------- RESEARCH FOCI ---------- */
-  .foci{ background:#1c324a; }
-  .foci .wrap > div{
-    padding:28px 26px; border-right:1px solid rgba(255,255,255,.1);
-    color:rgba(234,243,255,.92);
-  }
-  .foci .wrap > div:first-child{ padding-left:0; }
-  .foci .wrap > div:last-child{ border-right:none; padding-right:0; }
-  .foci h3{
-    margin-bottom:10px;
-    font-family:var(--mono); text-transform:uppercase; letter-spacing:.06em;
-    font-size:.78rem; color:var(--gold); font-weight:500;
-  }
-  .foci p{ color:rgba(234,243,255,.75); font-size:.93rem; }
-  @media (max-width:760px){
-    .foci .wrap{ grid-template-columns:1fr !important; }
-    .foci .wrap > div{ border-right:none; border-bottom:1px solid rgba(255,255,255,.1); padding-left:0; padding-right:0; }
-    .foci .wrap > div:last-child{ border-bottom:none; }
-  }
 
   /* ---------- EXPERIENCE ---------- */
   .post{ padding:24px 0; border-top:1px solid var(--rule); }
@@ -391,10 +176,6 @@
   }
   .pub-item:first-child{ border-top:none; }
 
-  .pub-idx{
-    font-family:var(--mono); font-size:13px; color:var(--rust);
-    font-weight:500;
-  }
   .pub-main h3{
     font-family:var(--serif);
     font-size:1rem; font-weight:600; line-height:1.45; margin-bottom:4px;
@@ -552,13 +333,6 @@
     display:flex; align-items:center; gap:8px;
   }
   .orbenv-src a{ color:var(--ink-soft); }
-  .orbenv-src .dot{
-    width:7px; height:7px; border-radius:50%; background:var(--rust);
-    display:inline-block;
-  }
-  @keyframes livepulse{ 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
-  .orbenv-src .dot{ animation:livepulse 2.2s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce){ .orbenv-src .dot{ animation:none; } }
 
 
   .orbenv-grid{
@@ -738,7 +512,6 @@
     transition:transform .4s cubic-bezier(.34,1.56,.64,1);
   }
   .tl-event.off{ transform:scale(0); }
-  .tl-today{ animation:livepulse 2.4s ease-in-out infinite; }
   .tl-cross{ opacity:0; transition:opacity .15s ease; pointer-events:none; }
   .tl-cross.on{ opacity:1; }
   .tl-axis{
@@ -748,80 +521,6 @@
     #live .gt-panel, #teaching .sd-frame, #teaching .sd-meta, #live .gt-info{ display:none; }
   }
 
-  /* ---------- INTERACTIVE LAYER ---------- */
-
-  /* Scroll reveals */
-  .reveal{
-    opacity:0; transform:translateY(16px);
-    transition:opacity .6s ease, transform .6s ease;
-  }
-  .reveal.in{ opacity:1; transform:none; }
-  @media (prefers-reduced-motion: reduce){
-    .reveal{ opacity:1; transform:none; transition:none; }
-  }
-
-  /* Sticky scrollspy nav (appears after hero) */
-  .spy{
-    position:sticky; top:0; z-index:50;
-    background:rgba(248,251,255,.92);
-    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--rule);
-    transform:translateY(-100%); transition:transform .3s ease;
-  }
-  .spy.show{ transform:none; }
-  .spy .wrap{
-    display:flex; gap:4px; overflow-x:auto;
-    font-family:var(--mono); font-size:11.5px; letter-spacing:.05em;
-    scrollbar-width:none;
-  }
-  .spy .wrap::-webkit-scrollbar{ display:none; }
-  .spy a{
-    color:var(--ink-faint); text-decoration:none; text-transform:uppercase;
-    padding:12px 12px; white-space:nowrap;
-    border-bottom:2px solid transparent;
-  }
-  .spy a:hover{ color:var(--ink); }
-  .spy a.current{ color:var(--rust); border-bottom-color:var(--rust); }
-  @media (prefers-reduced-motion: reduce){
-    .spy{ transition:none; }
-  }
-
-  /* Hover micro-interactions */
-  .figure{ transition:opacity .6s ease, transform .45s ease, box-shadow .25s ease; }
-  .gallery .figure:hover, .figure.zoomable:hover{
-    transform:translateY(-3px);
-    box-shadow:0 20px 40px -20px rgba(23,37,54,.5);
-  }
-  .figure.zoomable img{ cursor:zoom-in; }
-  .pub-item, .award-item, .course, .press-item{ transition:background-color .2s ease; }
-  .pub-item:hover, .award-item:hover, .course:hover, .press-item:hover{
-    background:linear-gradient(90deg, transparent, rgba(79,128,181,.045) 8%, rgba(79,128,181,.045) 92%, transparent);
-  }
-  .hero-tags span{ transition:border-color .2s ease, color .2s ease, transform .2s ease; }
-  .hero-tags span:hover{
-    border-color:var(--gold); color:var(--gold); transform:translateY(-2px);
-  }
-  .pub-filter button{ transition:color .15s ease, border-color .15s ease; }
-  .pub-filter .count{ color:var(--ink-faint); margin-left:4px; }
-  .pub-filter button.active .count{ color:var(--rust); }
-  @media (prefers-reduced-motion: reduce){
-    .figure, .hero-tags span{ transition:none; }
-    .gallery .figure:hover, .figure.zoomable:hover, .hero-tags span:hover{ transform:none; }
-  }
-
-  /* Hero ambience */
-  @keyframes twinkle{
-    0%,100%{ opacity:1; } 50%{ opacity:.45; }
-  }
-  .hero::before{ animation:twinkle 5.5s ease-in-out infinite; }
-  @keyframes streak-pulse{
-    0%,100%{ opacity:1; } 50%{ opacity:.35; }
-  }
-  .hero-art .det{ animation:streak-pulse 2.4s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce){
-    .hero::before, .hero-art .det{ animation:none; }
-  }
-
   /* Lightbox */
   .lightbox{
     position:fixed; inset:0; z-index:200;
@@ -829,7 +528,6 @@
     display:none; align-items:center; justify-content:center;
     padding:32px; cursor:zoom-out;
   }
-  .lightbox.open{ display:flex; }
   .lightbox figure{
     max-width:min(1100px, 94vw); margin:0;
     background:#fff; padding:10px; border:1px solid var(--rule-2);
@@ -851,93 +549,17 @@
   }
   .lightbox-close:hover{ border-color:var(--gold); color:var(--gold); }
 
-  /* Floating back-to-top */
-  .fab-top{
-    position:fixed; right:22px; bottom:22px; z-index:60;
-    width:42px; height:42px; border-radius:3px;
-    background:var(--navy); color:var(--cream);
-    border:1px solid rgba(234,243,255,.25);
-    font-size:17px; line-height:1; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    opacity:0; pointer-events:none; transform:translateY(8px);
-    transition:opacity .25s ease, transform .25s ease;
-    box-shadow:0 10px 24px -12px rgba(31,44,68,.6);
-  }
-  .fab-top.show{ opacity:1; pointer-events:auto; transform:none; }
-  .fab-top:hover{ color:var(--gold); border-color:var(--gold); }
-  @media (prefers-reduced-motion: reduce){ .fab-top{ transition:none; } }
-  @media print{ .fab-top, .spy, .lightbox{ display:none !important; } }
-
-  /* ---------- PRINT (page doubles as a CV) ---------- */
+  /* Print: all publications remain visible, not interactive demos. */
   @media print{
-    body{ background:#fff; font-size:11pt; }
-    .hero, #contact{ background:#fff !important; color:var(--ink) !important; }
-    .hero::before, .hero-art, .menu-btn, .hero-top nav, .pub-filter, footer a.top{ display:none !important; }
-    .hero-main h1, .hero-main h1 em, #contact .sec-title{ color:var(--ink) !important; }
-    .hero-main .lede, #contact .sec-intro, .contact-list a{ color:var(--ink-soft) !important; }
-    .hero-tags span{ border-color:var(--rule-2); color:var(--ink-soft); }
-    .foci{ background:#fff; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
-    .foci .wrap > div, .foci p{ color:var(--ink-soft) !important; }
-    .foci h3{ color:var(--rust) !important; }
-    section{ break-inside:avoid-page; }
-    .pub-item, .post, .award-item, .course{ break-inside:avoid; }
-    .figure, .gallery{ display:none; }
-    a{ color:var(--ink); text-decoration:none; }
+    body{background:white;color:var(--ink);font-size:11pt}
+    #contact{background:white!important;color:var(--ink)!important}
+    .pub-filter,footer a.top,.figure,.gallery,.lightbox,#live,.teaching-demo,.video-detail{display:none!important}
+    .pub-item,.post,.award-item,.course-list li{break-inside:avoid}
+    a{color:var(--ink);text-decoration:none}
   }
 
-  /* ---------- RSO STREAK CANVAS ---------- */
-  #rso-canvas{
-    position:absolute; inset:0; width:100%; height:100%;
-    pointer-events:none; z-index:1;
-    opacity:1;
-  }
-  /* hero z-index bump so content sits above canvas */
-  .hero-top{ z-index:3; }
-  .hero-main{ z-index:3; }
-  .hero::before{ z-index:0; opacity:.4; } /* keep subtle star dots, canvas adds streaks */
-
-
-  /* ---------- CHART EVENT ANIMATIONS ---------- */
-  @keyframes shockwave {
-    0%   { r: 5.5px;  opacity: .9; stroke-width: 2; }
-    100% { r: 28px;   opacity: 0;  stroke-width: 0.5; }
-  }
-  @keyframes shockwave-lg {
-    0%   { r: 7px;   opacity: .9; stroke-width: 2.5; }
-    100% { r: 40px;  opacity: 0;  stroke-width: 0.5; }
-  }
-  @keyframes glow-pulse {
-    0%,100% { opacity: .55; }
-    50%      { opacity: .2; }
-  }
-  .tl-shockwave {
-    fill: none;
-    stroke: #4f80b5;
-    stroke-width: 2;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .tl-shockwave.fire {
-    animation: shockwave 0.7s ease-out forwards;
-  }
-  .tl-shockwave-lg.fire {
-    animation: shockwave-lg 0.9s ease-out forwards;
-    stroke: #81c6bc;
-  }
-  .tl-glow {
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .4s ease;
-  }
-  .tl-glow.on { animation: glow-pulse 2.4s ease-in-out infinite; }
-  .tl-vline {
-    stroke-dasharray: 200;
-    stroke-dashoffset: 200;
-    transition: stroke-dashoffset .5s ease;
-    pointer-events: none;
-  }
-  .tl-vline.on { stroke-dashoffset: 0; }
-  .tl-particle { pointer-events: none; }
+  .tl-vline{stroke-dasharray:200;stroke-dashoffset:200;pointer-events:none}
+  .tl-vline.on{stroke-dashoffset:0}
 
   .recording { display:block; width:100%; max-width:560px; min-height:200px; aspect-ratio:16/9; border:0; margin:12px 0; background:#111; }
   @media print { .recording { display:none; } }
@@ -948,7 +570,7 @@
   #population .wrap { padding-inline:0; }
   #population .orbenv { margin-top:24px; padding:18px 12px; }
 </style>
-<link rel="stylesheet" href="assets/research.css?v=11">
+<link rel="stylesheet" href="assets/research.css?v=12">
 </head>
 <body>
 
@@ -958,7 +580,7 @@
   <div class="wrap">
     <a class="brand" href="#top">V. Suthakar</a>
     <div class="primary">
-      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#outreach">Outreach</a>
+      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#outreach">Science communication</a>
     </div>
     <details id="contents">
       <summary>Sections</summary>
@@ -969,7 +591,8 @@
         <a href="#experience">Experience</a><a href="#awards">Awards &amp; funding</a><a href="#contact">Contact</a>
       </div>
     </details>
-    <a href="#contact">Contact</a>
+    <a class="mobile-publications" href="#publications">Publications</a>
+    <a class="nav-contact" href="#contact">Contact</a>
   </div>
 </nav>
 <header class="profile wrap" id="top">
@@ -977,8 +600,7 @@
     <div>
       <h1>Vithurshan Suthakar</h1>
       <p class="profile-role">PhD candidate in Earth and Space Science, York University</p>
-      <p class="profile-bio">I study how to detect faint satellites and space debris in optical images. At York’s <a href="https://nanosatellite.lab.yorku.ca/">Nanosatellite Research Laboratory</a>, I work with star trackers and balloon observations and am building an event-camera payload. I’m supervised by <a href="https://lassonde.yorku.ca/users/reginal">Prof. Regina Lee</a>. I work closely with <a href="https://lassonde.yorku.ca/users/gunho-sohn">Prof. Gunho Sohn</a>, who serves on my PhD committee.</p>
-      <p class="profile-bio" id="service" style="margin-top:.75em">I was elected President of York’s Earth and Space Science Graduate Student Association for 2026–2027 and also serve as Treasurer. I was Vice President of Outreach from 2024 to 2026.</p>
+      <p class="profile-bio">I study optical detection of faint satellites and space debris using star trackers, balloon observations and event cameras at York’s <a href="https://nanosatellite.lab.yorku.ca/">Nanosatellite Research Laboratory</a>. My supervisor is <a href="https://lassonde.yorku.ca/users/reginal">Prof. Regina Lee</a>, and <a href="https://lassonde.yorku.ca/users/gunho-sohn">Prof. Gunho Sohn</a> serves on my PhD committee.</p>
       <ul class="profile-links" aria-label="Contact and profiles">
         <li><a href="mailto:Vithurs@my.yorku.ca"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Email</a></li>
         <li><a href="https://scholar.google.ca/citations?user=628lIjAAAAAJ"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M0 9 12 1l12 8-5.8 4a7 7 0 0 0-12.4 0Z"/><circle cx="12" cy="17" r="6"/></svg>Google Scholar</a></li>
@@ -999,34 +621,413 @@
   <article class="work">
     <figure>
       <a href="https://vithurshansuthakar.github.io/DUST/"><img src="assets/dust-annotations.webp" alt="A montage of star-tracker images with moving objects marked in yellow" width="850" height="564"></a>
-      <figcaption>Annotated observations from CASSIOPE, <a href="https://vithurshansuthakar.github.io/DUST/">DUST project</a>.</figcaption>
+      <figcaption>Annotated CASSIOPE observations.</figcaption>
     </figure>
     <div class="work-text">
       <p class="work-venue"><i>Scientific Data</i>, 2026</p>
-      <h3>DUST: An on-orbit dual use star tracker benchmark</h3>
-      <p>How do you tell a faint satellite from a star when the camera itself is moving? We annotated 1,378 images from CASSIOPE so others can test detection, tracking, and attitude estimation on the same observations.</p>
-      <p class="work-links"><a href="https://vithurshansuthakar.github.io/DUST/">Project page</a><a href="https://doi.org/10.1038/s41597-026-07736-9">Paper</a><a href="https://zenodo.org/records/20255672">Data and code</a><a href="#dust-demo">Watch demo (0:42)</a></p>
+      <h3>DUST: An on-orbit dual-use star tracker benchmark</h3>
+      <p>A benchmark of 1,378 annotated CASSIOPE images for evaluating object detection, tracking and attitude estimation.</p>
+      <p class="work-links"><a href="https://vithurshansuthakar.github.io/DUST/">Project page</a><a href="https://doi.org/10.1038/s41597-026-07736-9">Paper</a><a href="https://zenodo.org/records/20255672">Data and code</a></p>
     </div>
-    <div style="grid-column:1/-1; width:min(100%,760px); margin-inline:auto">
-      <h4 id="selected-video">Selected video · DUST tracking demo</h4>
+    <details class="video-detail" id="selected-video">
+      <summary>DUST tracking demo (0:42)</summary>
       <video id="dust-demo" class="recording" style="min-height:0;max-width:none" aria-label="DUST tracking demo" aria-describedby="dust-description" controls playsinline preload="none" poster="assets/journal/dust-preview.webp">
         <source src="assets/journal/dust-demo.mp4" type="video/mp4">
       </video>
-      <p id="dust-description">Yellow tracks trace objects across CASSIOPE star tracker images. The panels on the right show each object in close-up. <a href="assets/journal/dust-demo.mp4">Open silent video (0:42, 17 MB)</a>.</p>
+      <p id="dust-description">Yellow tracks mark objects in CASSIOPE imagery; the right panels show close-ups. <a href="assets/journal/dust-demo.mp4">Open video (17 MB)</a>.</p>
+    </details>
+  </article>
+
+  <article class="work">
+    <figure>
+      <a href="https://www.mdpi.com/1424-8220/26/1/179#sec2-sensors-26-00179"><img src="assets/rsonar-payload.webp" alt="RSONAR instrument, outlined in red, mounted on the Canadian Space Agency balloon gondola" width="820" height="476" loading="lazy" decoding="async"></a>
+      <figcaption>RSONAR on the CSA gondola before the 2022 flight. <a href="https://doi.org/10.3390/s26010179">Suthakar et al., Fig. 1</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; resized).</figcaption>
+    </figure>
+    <div class="work-text">
+      <p class="work-venue"><i>Sensors</i>, 2026</p>
+      <h3>RSONAR: Looking for resident space objects from a balloon</h3>
+      <p>We flew a camera on a stratospheric balloon and used the flight images to test whether it could measure stars for pointing and pick out moving objects in the same field.</p>
+      <p class="work-links"><a href="https://doi.org/10.3390/s26010179">Paper</a></p>
     </div>
   </article>
-  <div id="live">
-    <h3 class="live-sub" id="ground-tracks">Live ground tracks</h3>
-    <p class="live-lead">
-      For my PhD thesis, I worked with data from <strong>CASSIOPE</strong>, the
-      <strong>Swarm</strong> mission, and <strong>NEOSSat</strong>. All five ground tracks appear together.
-      Select a satellite to highlight its track and see its current position. Each line shows the estimated path
-      from 50 minutes ago to 50 minutes from now. Positions are calculated with SGP4
-      using public orbital elements from CelesTrak.
-    </p>
+  <article class="work work-text-only">
+    <div class="work-text">
+      <p class="work-venue">Preprint and dataset, 2026</p>
+      <h3>DUSTstreaks: Detecting satellite and debris streaks from a balloon</h3>
+      <p>We stacked images from the 2022 RSONAR balloon flight to study faint streaks left by objects in orbit. The benchmark includes 1,574 annotated streaks across 203 transits in 625 stacked images, and compares four detection models on the same dataset.</p>
+      <p class="work-links"><a href="https://vithurshansuthakar.github.io/DUSTstreaks/">Project page</a><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7208254">Read the preprint</a><a href="https://doi.org/10.5281/zenodo.25406188">Open dataset (v2)</a></p>
+    </div>
+  </article>
+</section>
+<div class="wrap">
+  <section id="publications">
+
+    <div class="publication-heading">
+      <h2 class="sec-title">Publications</h2>
+      <p class="publication-metrics"><span class="metric-values"><strong>46</strong> citations</span><span class="metric-values">h-index <strong>3</strong></span><span><a href="https://www.semanticscholar.org/author/Vithurshan-Suthakar/2273263367">Semantic Scholar</a>, <time datetime="2026-12-23">Dec 23, 2026</time></span></p>
+    </div>
+    <p class="publication-profiles"><a href="https://orcid.org/0009-0009-7444-2825">ORCID</a><a href="https://scholar.google.ca/citations?user=628lIjAAAAAJ&amp;hl=en">Google Scholar</a></p>
+
+    <div class="pub-filter" role="group" aria-label="Filter publications by type">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="journal">Journal articles</button>
+      <button data-filter="proceedings">Proceedings</button>
+      <button data-filter="conference">Talks &amp; posters</button>
+      <button data-filter="preprint">Preprints</button>
+      <button data-filter="dataset">Datasets</button>
+      <button data-filter="thesis">Thesis</button>
+    </div>
+
+    <ul class="pub-list" id="pub-list">
+
+      <li class="pub-item journal-paper" data-type="journal">
+        <figure class="journal-figure">
+          <a href="https://www.janss.kr/journal/jass/jass-43-4/gif/jass-43-4-181-g1.gif" target="_blank" rel="noopener" aria-label="Open Figure 1: Timeline of space-based SSA missions"><img src="assets/journal/jass-review.gif" alt="Timeline of space-based space situational awareness missions by monitoring regime" width="2009" height="576" loading="lazy" decoding="async"></a>
+          <figcaption>Fig. 1 · Timeline of space-based SSA missions (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)</figcaption>
+        </figure>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.5140/JASS.2026.43.4.181">Recent Advances in Space-Based Space Situational Awareness (SB-SSA): A Review</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Humphries, C., Lee, R.S.K.</p>
+          <p class="venue">Journal of Astronomy and Space Sciences, 43(4), 181–194, 2026</p>
+          <p><a href="https://www.janss.kr/archive/view_article?pid=jass-43-4-181">Open access full text</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item journal-paper" data-type="journal">
+        <figure class="journal-figure">
+          <a href="assets/journal/iod.webp" target="_blank" rel="noopener" aria-label="Open Figure 3: Single-site and multi-site observation geometries"><img src="assets/journal/iod.webp" alt="Single-site and multi-site observation geometries" width="960" height="489" loading="lazy" decoding="async"></a>
+          <figcaption>Fig. 3 · Single-site and multi-site observation geometries</figcaption>
+        </figure>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.3390/s26206400">Initial Orbit Determination of Low-Earth-Orbiting Objects Using Multi-Site Space-Based Optical Observations</a></h3>
+          <p class="authors">Veltri, M., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
+          <p class="venue">Sensors, 26(20), 6400, 2026</p>
+          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/b5969fe161f3ddd556b1079fb65976f516934b2e" aria-label="0 citations on Semantic Scholar">0 citations</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item journal-paper" data-type="journal">
+        <figure class="journal-figure">
+          <a href="assets/journal/vleo.webp" target="_blank" rel="noopener" aria-label="Open Figure 2: Simulated altitude histories of 1,000 objects"><img src="assets/journal/vleo.webp" alt="Simulated altitude histories of 1,000 objects" width="960" height="517" loading="lazy" decoding="async"></a>
+          <figcaption>Fig. 2 · Simulated altitude histories of 1,000 objects</figcaption>
+        </figure>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.3390/aerospace13070607">Space Situational Awareness in Very Low Earth Orbit for Re-entry Object Monitoring</a></h3>
+          <p class="authors">Huang, R., Lee, R.S.K., Veltri, M., <span class="me">Suthakar, V.</span>, Porras-Hermoso, A.</p>
+          <p class="venue">Aerospace, vol. 13, no. 7, article 607, 2026</p>
+          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/4d219a224084c48541f2f5050d75eac123f14141" aria-label="0 citations on Semantic Scholar">0 citations</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item journal-paper" data-type="journal">
+        <figure class="journal-figure">
+          <a href="assets/journal/dust.webp" target="_blank" rel="noopener" aria-label="Open Figure 3: Ground tracks and plate-solved sky coverage"><img src="assets/journal/dust.webp" alt="Ground tracks and plate-solved sky coverage" width="960" height="807" loading="lazy" decoding="async"></a>
+          <figcaption>Fig. 3 · Ground tracks and plate-solved sky coverage</figcaption>
+        </figure>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1038/s41597-026-07736-9">An On-Orbit Star Tracker Benchmark for Resident Space Object Detection and Attitude Estimation</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Kunalakantha, P., Lee, R.S.K., Sohn, G.</p>
+          <p class="venue">Scientific Data, vol. 13, article 1681, 2026</p>
+          <p><a href="https://vithurshansuthakar.github.io/DUST/">Project page</a> <a href="#dust-demo">Watch the DUST demo (0:42)</a></p>
+          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/1f111af4ba6c6208c066a1eefaaf26bf3c547e31" aria-label="3 citations on Semantic Scholar">3 citations</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item journal-paper" data-type="journal">
+        <figure class="journal-figure">
+          <a href="assets/journal/lightcurve.webp" target="_blank" rel="noopener" aria-label="Open Figure 3: How the literature labels objects in light curves"><img src="assets/journal/lightcurve.webp" alt="How the literature labels objects in light curves" width="890" height="960" loading="lazy" decoding="async"></a>
+          <figcaption>Fig. 3 · How the literature labels objects in light curves</figcaption>
+        </figure>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.3390/aerospace13030287">Light-Curve Classification of Resident Space Objects for Space Situational Awareness: A Scoping Review</a></h3>
+          <p class="authors">Hwang, M., <span class="me">Suthakar, V.</span>, Qashoa, R., Lee, R.S.K., Sohn, G.</p>
+          <p class="venue">Aerospace, vol. 13, no. 3, p. 287, 2026</p>
+          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/06a6d92dc0fcd4efc9d0096a983c7d6fc297e01e" aria-label="2 citations on Semantic Scholar">2 citations</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item journal-paper" data-type="journal">
+        <figure class="journal-figure">
+          <a href="assets/journal/tracking.webp" target="_blank" rel="noopener" aria-label="Open Figure 8: Associating detections across three frames"><img src="assets/journal/tracking.webp" alt="Associating detections across three frames" width="960" height="361" loading="lazy" decoding="async"></a>
+          <figcaption>Fig. 8 · Associating detections across three frames</figcaption>
+        </figure>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.3390/rs18050755">Resident Space Object (RSO) Tracking in Space-Based, Low Resolution, Non-Constant-Attitude Imagery</a></h3>
+          <p class="authors">Kunalakantha, P., <span class="me">Suthakar, V.</span>, Harrison, P., Driedger, M., Qashoa, R., Chianelli, G., Lee, R.S.K.</p>
+          <p class="venue">Remote Sensing, vol. 18, no. 5, p. 755, 2026</p>
+          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/bed92b481c56353dbf6c08a661de0d9a8dc18df2" aria-label="3 citations on Semantic Scholar">3 citations</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item journal-paper" data-type="journal">
+        <figure class="journal-figure">
+          <a href="assets/journal/rsonar.webp" target="_blank" rel="noopener" aria-label="Open Figure 8: Single-exposure and stacked RSONAR detections"><img src="assets/journal/rsonar.webp" alt="Single-exposure and stacked RSONAR detections" width="960" height="511" loading="lazy" decoding="async"></a>
+          <figcaption>Fig. 8 · Single-exposure and stacked RSONAR detections</figcaption>
+        </figure>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.3390/s26010179">RSONAR: Data-Driven Evaluation of Dual-Use Star Tracker for Stratospheric Space Situational Awareness (SSA)</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Porto, I., Myhre, M., Sanvido, A.A., Clark, R., Lee, R.S.K.</p>
+          <p class="venue">Sensors, vol. 26, p. 179, 2026</p>
+          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/2ddc655d3b7c0cf292836a0612078165eef6f8f3" aria-label="4 citations on Semantic Scholar">4 citations</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item journal-paper" data-type="journal">
+        <figure class="journal-figure">
+          <a href="assets/journal/orbittrack.jpg" target="_blank" rel="noopener" aria-label="Open Figure 4: Single-frame and multi-frame star-field examples"><img src="assets/journal/orbittrack.jpg" alt="Single-frame and multi-frame star-field examples" width="800" height="269" loading="lazy" decoding="async"></a>
+          <figcaption>Fig. 4 · Single-frame and multi-frame star-field examples</figcaption>
+        </figure>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1016/j.asr.2025.08.006">OrbitTrack: Advanced RSO Detection and Tracking from Wide Field-of-View On-Orbit Images</a></h3>
+          <p class="authors">Jeong, Y., <span class="me">Suthakar, V.</span>, Qashoa, R., Sohn, G., Lee, R.S.K.</p>
+          <p class="venue">Advances in Space Research, 76(8), 4387–4400, 2025 · <a href="https://www.youtube.com/watch?v=-4gGGCjAy8U">Watch the OrbitTrack demo on YouTube</a></p>
+          <iframe class="recording" src="https://www.youtube-nocookie.com/embed/-4gGGCjAy8U" id="orbittrack-demo" title="OrbitTrack demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/04176220cbbd9e29ed797cc5171ae8de333a330d" aria-label="5 citations on Semantic Scholar">5 citations</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item journal-paper" data-type="journal">
+        <figure class="journal-figure">
+          <a href="assets/journal/balloon.webp" target="_blank" rel="noopener" aria-label="Open Figure 2: RSONAR II design and gondola integration"><img src="assets/journal/balloon.webp" alt="RSONAR II design and gondola integration" width="960" height="520" loading="lazy" decoding="async"></a>
+          <figcaption>Fig. 2 · RSONAR II design and gondola integration</figcaption>
+        </figure>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.3390/rs16050749">Technology Demonstration of Space Situational Awareness (SSA) Mission on Stratospheric Balloon Platform</a></h3>
+          <p class="authors">Qashoa, R., <span class="me">Suthakar, V.</span>, Chianelli, G., Kunalakantha, P., Lee, R.S.K.</p>
+          <p class="venue">Remote Sensing, vol. 16, no. 5, p. 749, 2024</p>
+          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/3c74af5c7edbfdc726a5a8c29534ac8f834c1037" aria-label="7 citations on Semantic Scholar">7 citations</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item journal-paper" data-type="journal">
+        <figure class="journal-figure">
+          <a href="assets/journal/comparison.webp" target="_blank" rel="noopener" aria-label="Open Figure 4: Median-frame differencing on star-field imagery"><img src="assets/journal/comparison.webp" alt="Median-frame differencing on star-field imagery" width="960" height="339" loading="lazy" decoding="async"></a>
+          <figcaption>Fig. 4 · Median-frame differencing on star-field imagery</figcaption>
+        </figure>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.3390/s23249668">Comparative Analysis of Resident Space Object (RSO) Detection Methods</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Sanvido, A.A., Qashoa, R., Lee, R.S.K.</p>
+          <p class="venue">Sensors, vol. 23, no. 24, p. 9668, 2023</p>
+          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/6ea2fb7d54ba0279423d6b5441752a27114693cf" aria-label="24 citations on Semantic Scholar">24 citations</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="proceedings">
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.64861/SIZJ7465">E-STAR: Design and Stratospheric Demonstration of an Event-Based Star-Field and Resident Space Object Imaging Payload</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Lee, R.S.K., Korny, Y.</p>
+          <p class="venue">Proceedings of the AMOS Technologies Conference, 2026</p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="proceedings">
+        <div class="pub-main">
+          <h3>Resident Space Object Detection to Orbit Association Using ESA Swarm Star-Tracker Imagery</h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Basi, K., Alli, R., Lee, R.S.K.</p>
+          <p class="venue">77th International Astronautical Congress (IAC), Antalya, Türkiye, 2026</p>
+        </div>
+        <span class="pub-status">Accepted interactive presentation</span>
+      </li>
+
+      <li class="pub-item" data-type="proceedings">
+        <div class="pub-main">
+          <h3>Centroid Algorithm Comparison in a Dual-Use Star Tracker for Space Situational Awareness</h3>
+          <p class="authors">Myhre, M., Porto, I., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
+          <p class="venue">Proceedings of the <a href="https://iaaspace.org/event/5th-iaa-conference-on-space-situational-awareness-icssa-2026/">5th IAA Conference on Space Situational Awareness (ICSSA)</a>, Tres Cantos, Madrid, Spain, 2026 · Paper IAA ICSSA-26-00-49</p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="proceedings">
+        <div class="pub-main">
+          <h3>Thermo-Optical Characterization and Qualification of a Space Situational Awareness (SSA) Payload</h3>
+          <p class="authors">Porto, I., Myhre, M., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
+          <p class="venue">Proceedings of the <a href="https://iaaspace.org/event/5th-iaa-conference-on-space-situational-awareness-icssa-2026/">5th IAA Conference on Space Situational Awareness (ICSSA)</a>, Tres Cantos, Madrid, Spain, 2026 · Paper IAA-ICSSA-26-00-60</p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="proceedings">
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.52202/080565-0029">AI-Driven Detection of Resident Space Objects (RSOs) Using Monochromatic Wide-Field Imaging for Space Situational Awareness</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
+          <p class="venue">Proceedings of GLEX 2025, pp. 215–225</p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="proceedings">
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.82217/spaceops2025_509">ORBIT: Open-Source Research for Better Identification and Tracking of Space Objects</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Vellani, M., Brown, E., Sanvido, A.A., Lee, R.S.K.</p>
+          <p class="venue">Proceedings of SpaceOps 2025 · Paper 509</p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="proceedings">
+        <div class="pub-main">
+          <h3><a href="https://conference.sdo.esoc.esa.int/proceedings/sdc9/paper/300">Stratospheric Observation of Resident Space Objects Using Photometric and Infrared Sensors</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Porto, I., Dasanayaka, S.K.M., Lee, R.S.K., Robert, M.I., Olteanu, R., Bucur, A., Kübler, M., Hubbard, J.I., Scherillo, M., Newland, F., Braun, V.</p>
+          <p class="venue">Proceedings of the 9th European Conference on Space Debris, 2025 · 9 pp.</p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="preprint">
+        <div class="pub-main">
+          <h3><a href="https://arxiv.org/abs/2612.23846">Motion Before Appearance: Synthetic Motion Pretraining for Multi-Frame Tiny Object Perception</a></h3>
+          <p class="authors">Beshir, Y., Korny, Y., <span class="me">Suthakar, V.</span>, Lee, R.S.K., Mahajan, S., Sohn, G.</p>
+          <p class="venue">arXiv:2612.23846, 2026</p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="preprint">
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.2139/ssrn.7208254">DUSTstreaks: A Stratospheric Star-Tracker Dataset and Detection Benchmark for Space Situational Awareness</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Ackerley, S., Saini, S., Lee, R.S.K.</p>
+          <p class="venue">SSRN, 2026</p>
+          <p><a href="https://vithurshansuthakar.github.io/DUSTstreaks/">Project page</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3><a href="https://gnosisnetwork.org/gnosis26-community-contributions/">Dual-use Star Trackers in SSA</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span></p>
+          <p class="venue">GNOSIS26, 2026</p>
+        </div>
+        <span class="pub-status">Recorded talk</span>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3><a href="https://lassonde.yorku.ca/research/lassonde-undergraduate-research-conference-2026-researchers">Development and Validation of a Multi-Sensor Balloon-Borne Payload for Space Situational Awareness (SSA)</a></h3>
+          <p class="authors">Alli, R., Vansteenkiste, M., <span class="me">Suthakar, V.</span>, Dobrzanski, D., Lee, R.S.K.</p>
+          <p class="venue">Lassonde Undergraduate Research Conference, 2026</p>
+        </div>
+        <span class="pub-status">Poster</span>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3><a href="https://lassonde.yorku.ca/research/lassonde-undergraduate-research-conference-2026-researchers">Conjunction Analysis for Space-Based Space Situational Awareness</a></h3>
+          <p class="authors">Saini, S., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
+          <p class="venue">Lassonde Undergraduate Research Conference, 2026</p>
+        </div>
+        <span class="pub-status">Conference abstract</span>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3><a href="https://nanosatellite.lab.yorku.ca/publications-and-patents/">A Stratospheric SSA Payload for Identifying Resident Space Objects (RSO)</a></h3>
+          <p class="authors">Alli, R., <span class="me">Suthakar, V.</span>, Dobrzanski, D., Lee, R.S.K.</p>
+          <p class="venue">Canadian Space Conference, Ottawa, 2026 · Lab bibliography</p>
+        </div>
+        <span class="pub-status">Poster</span>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3>Spectral Enhancement and Multi-Frame Super-Resolution for Tiny Resident Space Object Detection in Star Tracker Imagery</h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Lee, R.S.K., Sohn, G.</p>
+          <p class="venue"><a href="https://www.cospar-assembly.org/uploads/documents/Finalprogram-ASSEMBLY2026.pdf#page=181">46th COSPAR Scientific Assembly, 2026</a> · PEDAS.1-0037-26</p>
+        </div>
+        <span class="pub-status">Presentation</span>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3>Shallow Neural Network Centroid Algorithm Comparison for a Dual-Use Star Tracker Payload for Space Situational Awareness</h3>
+          <p class="authors">Myhre, M., Porto, I., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
+          <p class="venue"><a href="https://www.cospar-assembly.org/uploads/documents/Finalprogram-ASSEMBLY2026.pdf#page=181">46th COSPAR Scientific Assembly, 2026</a> · PEDAS.1-0040-26</p>
+        </div>
+        <span class="pub-status">Presentation</span>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3>Near-Space Technology Demonstration for Low Earth Orbit (LEO) Space Situational Awareness</h3>
+          <p class="authors">Alli, R., <span class="me">Suthakar, V.</span>, Dobrzanki, D., Lee, R.S.K.</p>
+          <p class="venue">Canadian CubeSat Conference 2026</p>
+        </div>
+        <span class="pub-status">Poster</span>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3>Stratospheric Balloon-Based Observation of Resident Space Objects for Enhanced Space Situational Awareness</h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Sanvido, A.A., Lee, R.S.K.</p>
+          <p class="venue">CASI ASTRO, 2024</p>
+        </div>
+        <span class="pub-status">Presentation</span>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3><a href="https://digitalcommons.usu.edu/smallsat/2024/all2024/144/">Lessons Learned From Technology Demonstration of Space Situational Awareness Satellite</a></h3>
+          <p class="authors">Qashoa, R., Kunalakantha, P., Chianelli, G., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
+          <p class="venue">Small Satellite Conference, 2024</p>
+        </div>
+        <span class="pub-status">Poster</span>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3><a href="https://lassonde.yorku.ca/tabes/wp-content/uploads/sites/9/2025/03/CREATE-Annual-Conference-2024-Abstract-Book.pdf#page=48">Using Optical Sensors for SSA Detection Analysis on the 3000 Starlink Series</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
+          <p class="venue">CREATE Annual Conference, 2024</p>
+        </div>
+        <span class="pub-status">Poster</span>
+      </li>
+
+      <li class="pub-item" data-type="conference">
+        <div class="pub-main">
+          <h3><a href="https://lassonde.yorku.ca/research/lassonde-undergraduate-research-2022-researchers">Database Architecture for SSA Ground Systems Server for Optical Data Processing</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span></p>
+          <p class="venue">Lassonde Undergraduate Research Conference, 2022</p>
+        </div>
+        <span class="pub-status">Presentation</span>
+      </li>
+
+      <li class="pub-item" data-type="dataset">
+        <div class="pub-main">
+          <h3><a href="https://zenodo.org/records/21803138">DUSTSWARM: A Calibrated ESA Swarm Star-Tracker Dataset for Space Situational Awareness</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Basi, K., Alli, R., Lee, R.S.K.</p>
+          <p class="venue">Zenodo, 2026</p>
+        </div>
+        <span class="pub-status">Restricted files</span>
+      </li>
+
+      <li class="pub-item" data-type="dataset">
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.5281/zenodo.25406188">DUSTstreaks: Balloon-borne resident space object streak dataset and detection benchmark</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Ackerley, S., Saini, S., Lee, R.S.K.</p>
+          <p class="venue">Zenodo, version 2, 2026</p>
+          <p><a href="https://vithurshansuthakar.github.io/DUSTstreaks/">Project page</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="dataset">
+        <div class="pub-main">
+          <h3><a href="https://zenodo.org/records/20255672">DUST: An On-Orbit Star-Tracker Benchmark for RSO Detection and Attitude Estimation</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span>, Kunalakantha, P., Lee, R.S.K., Sohn, G.</p>
+          <p class="venue">Zenodo, version 2, 2026</p>
+          <p><a href="https://vithurshansuthakar.github.io/DUST/">Project page</a></p>
+        </div>
+      </li>
+
+      <li class="pub-item" data-type="thesis">
+        <div class="pub-main">
+          <h3><a href="https://yorkspace.library.yorku.ca/items/feb2f834-b59f-4323-b217-0bf616cd6af4">Image Processing for Stratospheric Based Space Situational Awareness (SSA)</a></h3>
+          <p class="authors"><span class="me">Suthakar, V.</span></p>
+          <p class="venue">York University, 2024 · YorkSpace deposit, 2025</p>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+  <section id="live">
+    <h2 class="sec-title" id="ground-tracks">Live ground tracks</h2>
+    <p class="live-lead">Estimated tracks of CASSIOPE, Swarm and NEOSSat, 50 minutes before and after the current time. Select a satellite for details.</p>
     <p id="gt-controls" hidden>
       <label for="gt-select">Highlight a satellite</label>
-      <select id="gt-select" style="max-width:100%;font:inherit;padding:.35em;margin-bottom:1em"></select>
+      <select id="gt-select"></select>
     </p>
     <div class="gt-panel">
       <div class="gt-map-wrap">
@@ -1062,36 +1063,32 @@
       </div>
     </div>
     <div class="gt-info" id="gt-info"><span style="color:var(--ink-faint)">Loading orbital elements…</span></div>
-    <p class="orbenv-note" id="gt-note">TLE source: CelesTrak, refreshed daily by GitHub Action · propagation: satellite.js (SGP4), in-browser.</p>
+    <p class="orbenv-note" id="gt-note">Source: CelesTrak orbital elements (SGP4 estimates).</p>
 
     <details id="population">
       <summary>Orbital population</summary>
-    <h3 class="live-sub">Orbital population over time</h3>
-    <p class="live-lead">
-      How the tracked population grew from a single sphere in 1957 to the
-      <a href="#orbenv">objects in the dated catalogue snapshot</a>. The chart replays six decades as it
-      scrolls into view — or press <em>Replay history</em>. Drag anywhere across it to read the
-      population in any year, and tap the markers: most of the sudden jumps were single events.
-    </p>
+
+    <p class="live-lead">Tracked objects in Earth orbit since 1957. Select a marker for event details, or drag across the chart to inspect a year.</p>
     <div class="tl-panel">
       <div class="tl-head">
         <div>
           <div class="tl-readout"><span class="tl-count" id="tl-count">50,800</span><span class="tl-yr" id="tl-yr">2026</span></div>
-          <div class="tl-flash" id="tl-flash">Drag across the chart to travel through time</div>
+          <div class="tl-flash" id="tl-flash">Select a year on the chart</div>
         </div>
         <button class="tl-replay" id="tl-replay" type="button">Replay history</button>
       </div>
       <svg id="tl-chart" viewBox="0 0 1000 380" role="img" aria-label="Chart of the number of tracked objects in Earth orbit from 1957 to 2026, with major debris-generating events marked"></svg>
       <div class="tl-tip" id="tl-tip"></div>
+      <label class="year-control" for="tl-year">Inspect year <input id="tl-year" type="range" min="1957" max="2026" value="2026" step="1"></label>
     </div>
     <p class="orbenv-note">Counts are approximate, assembled from public USSPACECOM/Space-Track catalogue history; the 2026 figure uses the latest catalogue snapshot available to this site (analyst objects included from 2020, when the Space Fence radar came online).</p>
     <div class="orbenv" id="orbenv">
     <div class="wrap">
       <div class="orbenv-head">
         <h3>Orbital catalogue snapshot</h3>
-        <span class="orbenv-src"><span class="dot" aria-hidden="true"></span>
+        <span class="orbenv-src">
           Source: <a href="https://www.space-track.org" target="_blank" rel="noopener">Space-Track.org</a>
-          &nbsp;·&nbsp; snapshot dated <span id="st-date">2026-06-13</span>
+          <span class="snapshot-label">Snapshot:</span> <span id="st-date">2026-06-13</span>
         </span>
       </div>
 
@@ -1114,450 +1111,17 @@
           <div class="lab">Objects tracked in orbit</div>
         </div>
       </div>
-      <p class="orbenv-note">Approximate counts from the U.S. Space Force public catalogue — the population my detection and tracking research aims to help monitor.</p>
+      <p class="orbenv-note">Counts from the U.S. Space Force public catalogue.</p>
     </div>
   </div>
     </details>
-  </div>
-
-  <article class="work">
-    <figure>
-      <a href="https://www.mdpi.com/1424-8220/26/1/179#sec2-sensors-26-00179"><img src="assets/rsonar-payload.webp" alt="RSONAR instrument, outlined in red, mounted on the Canadian Space Agency balloon gondola" width="820" height="476" loading="lazy" decoding="async"></a>
-      <figcaption>RSONAR on the CSA gondola before the 2022 flight. <a href="https://doi.org/10.3390/s26010179">Suthakar et al., Fig. 1</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; resized).</figcaption>
-    </figure>
-    <div class="work-text">
-      <p class="work-venue"><i>Sensors</i>, 2026</p>
-      <h3>RSONAR: Looking for resident space objects from a balloon</h3>
-      <p>We flew a camera on a stratospheric balloon and used the flight images to test whether it could measure stars for pointing and pick out moving objects in the same field.</p>
-      <p class="work-links"><a href="https://doi.org/10.3390/s26010179">Paper</a></p>
-    </div>
-  </article>
-  <article class="work work-text-only">
-    <div class="work-text">
-      <p class="work-venue">Preprint and dataset, 2026</p>
-      <h3>DUSTstreaks: Detecting satellite and debris streaks from a balloon</h3>
-      <p>We stacked images from the 2022 RSONAR balloon flight to study faint streaks left by objects in orbit. The benchmark includes 1,574 annotated streaks across 203 transits in 625 stacked images, and compares four detection models on the same dataset.</p>
-      <p class="work-links"><a href="https://vithurshansuthakar.github.io/DUSTstreaks/">Project page</a><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7208254">Read the preprint</a><a href="https://doi.org/10.5281/zenodo.25406188">Open dataset (v2)</a></p>
-    </div>
-  </article>
-</section>
-<div class="wrap">
-  <section id="publications">
-
-    <div class="publication-heading">
-      <h2 class="sec-title">Publications</h2>
-      <p class="publication-metrics"><span class="metric-values"><strong>46</strong> citations · h-index <strong>3</strong></span> <span>(<a href="https://www.semanticscholar.org/author/Vithurshan-Suthakar/2273263367">Semantic Scholar</a>, <time datetime="2026-12-23">Dec 23, 2026</time>)</span></p>
-    </div>
-    <p class="sec-intro">
-      Find my work on <a href="https://orcid.org/0009-0009-7444-2825">ORCID</a> and
-      <a href="https://scholar.google.ca/citations?user=628lIjAAAAAJ&amp;hl=en">Google Scholar</a>.
-    </p>
-
-    <div class="pub-filter" role="group" aria-label="Filter publications by type">
-      <button class="active" data-filter="all">All</button>
-      <button data-filter="journal">Journal articles</button>
-      <button data-filter="proceedings">Proceedings</button>
-      <button data-filter="conference">Talks &amp; posters</button>
-      <button data-filter="preprint">Preprints</button>
-      <button data-filter="dataset">Datasets</button>
-      <button data-filter="thesis">Thesis</button>
-    </div>
-
-    <ul class="pub-list" id="pub-list">
-
-      <li class="pub-item journal-paper" data-type="journal">
-        <span class="pub-idx">1.</span>
-        <figure class="journal-figure">
-          <a href="https://www.janss.kr/journal/jass/jass-43-4/gif/jass-43-4-181-g1.gif" target="_blank" rel="noopener" aria-label="Open Figure 1: Timeline of space-based SSA missions"><img src="https://www.janss.kr/journal/jass/jass-43-4/gif/jass-43-4-181-g1.gif" alt="Timeline of space-based space situational awareness missions by monitoring regime" width="2009" height="576" loading="lazy" decoding="async"></a>
-          <figcaption>Fig. 1 · Timeline of space-based SSA missions (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)</figcaption>
-        </figure>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.5140/JASS.2026.43.4.181">Recent Advances in Space-Based Space Situational Awareness (SB-SSA): A Review</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Humphries, C., Lee, R.S.K.</p>
-          <p class="venue">Journal of Astronomy and Space Sciences, 43(4), 181–194, 2026</p>
-          <p><a href="https://www.janss.kr/archive/view_article?pid=jass-43-4-181">Open access full text</a></p>
-        </div>
-      </li>
-
-      <li class="pub-item journal-paper" data-type="journal">
-        <span class="pub-idx">2.</span>
-        <figure class="journal-figure">
-          <a href="assets/journal/iod.webp" target="_blank" rel="noopener" aria-label="Open Figure 3: Single-site and multi-site observation geometries"><img src="assets/journal/iod.webp" alt="Single-site and multi-site observation geometries" width="960" height="489" loading="lazy" decoding="async"></a>
-          <figcaption>Fig. 3 · Single-site and multi-site observation geometries</figcaption>
-        </figure>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.3390/s26206400">Initial Orbit Determination of Low-Earth-Orbiting Objects Using Multi-Site Space-Based Optical Observations</a></h3>
-          <p class="authors">Veltri, M., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
-          <p class="venue">Sensors, 26(20), 6400, 2026</p>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/b5969fe161f3ddd556b1079fb65976f516934b2e" aria-label="0 citations on Semantic Scholar">0 citations</a></p>
-        </div>
-      </li>
-
-      <li class="pub-item journal-paper" data-type="journal">
-        <span class="pub-idx">3.</span>
-        <figure class="journal-figure">
-          <a href="assets/journal/vleo.webp" target="_blank" rel="noopener" aria-label="Open Figure 2: Simulated altitude histories of 1,000 objects"><img src="assets/journal/vleo.webp" alt="Simulated altitude histories of 1,000 objects" width="960" height="517" loading="lazy" decoding="async"></a>
-          <figcaption>Fig. 2 · Simulated altitude histories of 1,000 objects</figcaption>
-        </figure>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.3390/aerospace13070607">Space Situational Awareness in Very Low Earth Orbit for Re-entry Object Monitoring</a></h3>
-          <p class="authors">Huang, R., Lee, R.S.K., Veltri, M., <span class="me">Suthakar, V.</span>, Porras-Hermoso, A.</p>
-          <p class="venue">Aerospace, vol. 13, no. 7, article 607, 2026</p>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/4d219a224084c48541f2f5050d75eac123f14141" aria-label="0 citations on Semantic Scholar">0 citations</a></p>
-        </div>
-      </li>
-
-      <li class="pub-item journal-paper" data-type="journal">
-        <span class="pub-idx">4.</span>
-        <figure class="journal-figure">
-          <a href="assets/journal/dust.webp" target="_blank" rel="noopener" aria-label="Open Figure 3: Ground tracks and plate-solved sky coverage"><img src="assets/journal/dust.webp" alt="Ground tracks and plate-solved sky coverage" width="960" height="807" loading="lazy" decoding="async"></a>
-          <figcaption>Fig. 3 · Ground tracks and plate-solved sky coverage</figcaption>
-        </figure>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.1038/s41597-026-07736-9">An On-Orbit Star Tracker Benchmark for Resident Space Object Detection and Attitude Estimation</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Kunalakantha, P., Lee, R.S.K., Sohn, G.</p>
-          <p class="venue">Scientific Data, vol. 13, article 1681, 2026</p>
-          <p><a href="https://vithurshansuthakar.github.io/DUST/">Project page</a> · <a href="#dust-demo">Watch the DUST demo (0:42)</a></p>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/1f111af4ba6c6208c066a1eefaaf26bf3c547e31" aria-label="3 citations on Semantic Scholar">3 citations</a></p>
-        </div>
-      </li>
-
-      <li class="pub-item journal-paper" data-type="journal">
-        <span class="pub-idx">5.</span>
-        <figure class="journal-figure">
-          <a href="assets/journal/lightcurve.webp" target="_blank" rel="noopener" aria-label="Open Figure 3: How the literature labels objects in light curves"><img src="assets/journal/lightcurve.webp" alt="How the literature labels objects in light curves" width="890" height="960" loading="lazy" decoding="async"></a>
-          <figcaption>Fig. 3 · How the literature labels objects in light curves</figcaption>
-        </figure>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.3390/aerospace13030287">Light-Curve Classification of Resident Space Objects for Space Situational Awareness: A Scoping Review</a></h3>
-          <p class="authors">Hwang, M., <span class="me">Suthakar, V.</span>, Qashoa, R., Lee, R.S.K., Sohn, G.</p>
-          <p class="venue">Aerospace, vol. 13, no. 3, p. 287, 2026</p>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/06a6d92dc0fcd4efc9d0096a983c7d6fc297e01e" aria-label="2 citations on Semantic Scholar">2 citations</a></p>
-        </div>
-      </li>
-
-      <li class="pub-item journal-paper" data-type="journal">
-        <span class="pub-idx">6.</span>
-        <figure class="journal-figure">
-          <a href="assets/journal/tracking.webp" target="_blank" rel="noopener" aria-label="Open Figure 8: Associating detections across three frames"><img src="assets/journal/tracking.webp" alt="Associating detections across three frames" width="960" height="361" loading="lazy" decoding="async"></a>
-          <figcaption>Fig. 8 · Associating detections across three frames</figcaption>
-        </figure>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.3390/rs18050755">Resident Space Object (RSO) Tracking in Space-Based, Low Resolution, Non-Constant-Attitude Imagery</a></h3>
-          <p class="authors">Kunalakantha, P., <span class="me">Suthakar, V.</span>, Harrison, P., Driedger, M., Qashoa, R., Chianelli, G., Lee, R.S.K.</p>
-          <p class="venue">Remote Sensing, vol. 18, no. 5, p. 755, 2026</p>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/bed92b481c56353dbf6c08a661de0d9a8dc18df2" aria-label="3 citations on Semantic Scholar">3 citations</a></p>
-        </div>
-      </li>
-
-      <li class="pub-item journal-paper" data-type="journal">
-        <span class="pub-idx">7.</span>
-        <figure class="journal-figure">
-          <a href="assets/journal/rsonar.webp" target="_blank" rel="noopener" aria-label="Open Figure 8: Single-exposure and stacked RSONAR detections"><img src="assets/journal/rsonar.webp" alt="Single-exposure and stacked RSONAR detections" width="960" height="511" loading="lazy" decoding="async"></a>
-          <figcaption>Fig. 8 · Single-exposure and stacked RSONAR detections</figcaption>
-        </figure>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.3390/s26010179">RSONAR: Data-Driven Evaluation of Dual-Use Star Tracker for Stratospheric Space Situational Awareness (SSA)</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Porto, I., Myhre, M., Sanvido, A.A., Clark, R., Lee, R.S.K.</p>
-          <p class="venue">Sensors, vol. 26, p. 179, 2026</p>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/2ddc655d3b7c0cf292836a0612078165eef6f8f3" aria-label="4 citations on Semantic Scholar">4 citations</a></p>
-        </div>
-      </li>
-
-      <li class="pub-item journal-paper" data-type="journal">
-        <span class="pub-idx">8.</span>
-        <figure class="journal-figure">
-          <a href="assets/journal/orbittrack.jpg" target="_blank" rel="noopener" aria-label="Open Figure 4: Single-frame and multi-frame star-field examples"><img src="assets/journal/orbittrack.jpg" alt="Single-frame and multi-frame star-field examples" width="800" height="269" loading="lazy" decoding="async"></a>
-          <figcaption>Fig. 4 · Single-frame and multi-frame star-field examples</figcaption>
-        </figure>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.1016/j.asr.2025.08.006">OrbitTrack: Advanced RSO Detection and Tracking from Wide Field-of-View On-Orbit Images</a></h3>
-          <p class="authors">Jeong, Y., <span class="me">Suthakar, V.</span>, Qashoa, R., Sohn, G., Lee, R.S.K.</p>
-          <p class="venue">Advances in Space Research, 76(8), 4387–4400, 2025 · <a href="https://www.youtube.com/watch?v=-4gGGCjAy8U">Watch the OrbitTrack demo on YouTube</a></p>
-          <iframe class="recording" src="https://www.youtube-nocookie.com/embed/-4gGGCjAy8U" id="orbittrack-demo" title="OrbitTrack demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/04176220cbbd9e29ed797cc5171ae8de333a330d" aria-label="5 citations on Semantic Scholar">5 citations</a></p>
-        </div>
-      </li>
-
-      <li class="pub-item journal-paper" data-type="journal">
-        <span class="pub-idx">9.</span>
-        <figure class="journal-figure">
-          <a href="assets/journal/balloon.webp" target="_blank" rel="noopener" aria-label="Open Figure 2: RSONAR II design and gondola integration"><img src="assets/journal/balloon.webp" alt="RSONAR II design and gondola integration" width="960" height="520" loading="lazy" decoding="async"></a>
-          <figcaption>Fig. 2 · RSONAR II design and gondola integration</figcaption>
-        </figure>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.3390/rs16050749">Technology Demonstration of Space Situational Awareness (SSA) Mission on Stratospheric Balloon Platform</a></h3>
-          <p class="authors">Qashoa, R., <span class="me">Suthakar, V.</span>, Chianelli, G., Kunalakantha, P., Lee, R.S.K.</p>
-          <p class="venue">Remote Sensing, vol. 16, no. 5, p. 749, 2024</p>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/3c74af5c7edbfdc726a5a8c29534ac8f834c1037" aria-label="7 citations on Semantic Scholar">7 citations</a></p>
-        </div>
-      </li>
-
-      <li class="pub-item journal-paper" data-type="journal">
-        <span class="pub-idx">10.</span>
-        <figure class="journal-figure">
-          <a href="assets/journal/comparison.webp" target="_blank" rel="noopener" aria-label="Open Figure 4: Median-frame differencing on star-field imagery"><img src="assets/journal/comparison.webp" alt="Median-frame differencing on star-field imagery" width="960" height="339" loading="lazy" decoding="async"></a>
-          <figcaption>Fig. 4 · Median-frame differencing on star-field imagery</figcaption>
-        </figure>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.3390/s23249668">Comparative Analysis of Resident Space Object (RSO) Detection Methods</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Sanvido, A.A., Qashoa, R., Lee, R.S.K.</p>
-          <p class="venue">Sensors, vol. 23, no. 24, p. 9668, 2023</p>
-          <p class="journal-cited"><a href="https://www.semanticscholar.org/paper/6ea2fb7d54ba0279423d6b5441752a27114693cf" aria-label="24 citations on Semantic Scholar">24 citations</a></p>
-        </div>
-      </li>
-
-      <li class="pub-item" data-type="proceedings">
-        <span class="pub-idx">11.</span>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.64861/SIZJ7465">E-STAR: Design and Stratospheric Demonstration of an Event-Based Star-Field and Resident Space Object Imaging Payload</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Lee, R.S.K., Korny, Y.</p>
-          <p class="venue">Proceedings of the AMOS Technologies Conference, 2026</p>
-        </div>
-        <span class="pub-status">Proceedings paper</span>
-      </li>
-
-      <li class="pub-item" data-type="proceedings">
-        <span class="pub-idx">12.</span>
-        <div class="pub-main">
-          <h3>Resident Space Object Detection to Orbit Association Using ESA Swarm Star-Tracker Imagery</h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Basi, K., Alli, R., Lee, R.S.K.</p>
-          <p class="venue">77th International Astronautical Congress (IAC), Antalya, Türkiye, 2026</p>
-        </div>
-        <span class="pub-status">Accepted interactive presentation</span>
-      </li>
-
-      <li class="pub-item" data-type="proceedings">
-        <span class="pub-idx">13.</span>
-        <div class="pub-main">
-          <h3>Centroid Algorithm Comparison in a Dual-Use Star Tracker for Space Situational Awareness</h3>
-          <p class="authors">Myhre, M., Porto, I., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
-          <p class="venue">Proceedings of the <a href="https://iaaspace.org/event/5th-iaa-conference-on-space-situational-awareness-icssa-2026/">5th IAA Conference on Space Situational Awareness (ICSSA)</a>, Tres Cantos, Madrid, Spain, 2026 · Paper IAA ICSSA-26-00-49</p>
-        </div>
-        <span class="pub-status">Proceedings paper</span>
-      </li>
-
-      <li class="pub-item" data-type="proceedings">
-        <span class="pub-idx">14.</span>
-        <div class="pub-main">
-          <h3>Thermo-Optical Characterization and Qualification of a Space Situational Awareness (SSA) Payload</h3>
-          <p class="authors">Porto, I., Myhre, M., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
-          <p class="venue">Proceedings of the <a href="https://iaaspace.org/event/5th-iaa-conference-on-space-situational-awareness-icssa-2026/">5th IAA Conference on Space Situational Awareness (ICSSA)</a>, Tres Cantos, Madrid, Spain, 2026 · Paper IAA-ICSSA-26-00-60</p>
-        </div>
-        <span class="pub-status">Proceedings paper</span>
-      </li>
-
-      <li class="pub-item" data-type="proceedings">
-        <span class="pub-idx">15.</span>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.52202/080565-0029">AI-Driven Detection of Resident Space Objects (RSOs) Using Monochromatic Wide-Field Imaging for Space Situational Awareness</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
-          <p class="venue">Proceedings of GLEX 2025, pp. 215–225</p>
-        </div>
-        <span class="pub-status">Proceedings paper</span>
-      </li>
-
-      <li class="pub-item" data-type="proceedings">
-        <span class="pub-idx">16.</span>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.82217/spaceops2025_509">ORBIT: Open-Source Research for Better Identification and Tracking of Space Objects</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Vellani, M., Brown, E., Sanvido, A.A., Lee, R.S.K.</p>
-          <p class="venue">Proceedings of SpaceOps 2025 · Paper 509</p>
-        </div>
-        <span class="pub-status">Proceedings paper</span>
-      </li>
-
-      <li class="pub-item" data-type="proceedings">
-        <span class="pub-idx">17.</span>
-        <div class="pub-main">
-          <h3><a href="https://conference.sdo.esoc.esa.int/proceedings/sdc9/paper/300">Stratospheric Observation of Resident Space Objects Using Photometric and Infrared Sensors</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Porto, I., Dasanayaka, S.K.M., Lee, R.S.K., Robert, M.I., Olteanu, R., Bucur, A., Kübler, M., Hubbard, J.I., Scherillo, M., Newland, F., Braun, V.</p>
-          <p class="venue">Proceedings of the 9th European Conference on Space Debris, 2025 · 9 pp.</p>
-        </div>
-        <span class="pub-status">Proceedings paper</span>
-      </li>
-
-      <li class="pub-item" data-type="preprint">
-        <span class="pub-idx">18.</span>
-        <div class="pub-main">
-          <h3><a href="https://arxiv.org/abs/2612.23846">Motion Before Appearance: Synthetic Motion Pretraining for Multi-Frame Tiny Object Perception</a></h3>
-          <p class="authors">Beshir, Y., Korny, Y., <span class="me">Suthakar, V.</span>, Lee, R.S.K., Mahajan, S., Sohn, G.</p>
-          <p class="venue">arXiv:2612.23846, 2026</p>
-        </div>
-        <span class="pub-status">Preprint</span>
-      </li>
-
-      <li class="pub-item" data-type="preprint">
-        <span class="pub-idx">19.</span>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.2139/ssrn.7208254">DUSTstreaks: A Stratospheric Star-Tracker Dataset and Detection Benchmark for Space Situational Awareness</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Ackerley, S., Saini, S., Lee, R.S.K.</p>
-          <p class="venue">SSRN, 2026</p>
-          <p><a href="https://vithurshansuthakar.github.io/DUSTstreaks/">Project page</a></p>
-        </div>
-        <span class="pub-status">Preprint</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">20.</span>
-        <div class="pub-main">
-          <h3><a href="https://gnosisnetwork.org/gnosis26-community-contributions/">Dual-use Star Trackers in SSA</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span></p>
-          <p class="venue">GNOSIS26, 2026</p>
-        </div>
-        <span class="pub-status">Recorded talk</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">21.</span>
-        <div class="pub-main">
-          <h3><a href="https://lassonde.yorku.ca/research/lassonde-undergraduate-research-conference-2026-researchers">Development and Validation of a Multi-Sensor Balloon-Borne Payload for Space Situational Awareness (SSA)</a></h3>
-          <p class="authors">Alli, R., Vansteenkiste, M., <span class="me">Suthakar, V.</span>, Dobrzanski, D., Lee, R.S.K.</p>
-          <p class="venue">Lassonde Undergraduate Research Conference, 2026</p>
-        </div>
-        <span class="pub-status">Poster</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">22.</span>
-        <div class="pub-main">
-          <h3><a href="https://lassonde.yorku.ca/research/lassonde-undergraduate-research-conference-2026-researchers">Conjunction Analysis for Space-Based Space Situational Awareness</a></h3>
-          <p class="authors">Saini, S., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
-          <p class="venue">Lassonde Undergraduate Research Conference, 2026</p>
-        </div>
-        <span class="pub-status">Conference abstract</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">23.</span>
-        <div class="pub-main">
-          <h3><a href="https://nanosatellite.lab.yorku.ca/publications-and-patents/">A Stratospheric SSA Payload for Identifying Resident Space Objects (RSO)</a></h3>
-          <p class="authors">Alli, R., <span class="me">Suthakar, V.</span>, Dobrzanski, D., Lee, R.S.K.</p>
-          <p class="venue">Canadian Space Conference, Ottawa, 2026 · Lab bibliography</p>
-        </div>
-        <span class="pub-status">Poster</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">24.</span>
-        <div class="pub-main">
-          <h3>Spectral Enhancement and Multi-Frame Super-Resolution for Tiny Resident Space Object Detection in Star Tracker Imagery</h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Lee, R.S.K., Sohn, G.</p>
-          <p class="venue"><a href="https://www.cospar-assembly.org/uploads/documents/Finalprogram-ASSEMBLY2026.pdf#page=181">46th COSPAR Scientific Assembly, 2026</a> · PEDAS.1-0037-26</p>
-        </div>
-        <span class="pub-status">Presentation</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">25.</span>
-        <div class="pub-main">
-          <h3>Shallow Neural Network Centroid Algorithm Comparison for a Dual-Use Star Tracker Payload for Space Situational Awareness</h3>
-          <p class="authors">Myhre, M., Porto, I., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
-          <p class="venue"><a href="https://www.cospar-assembly.org/uploads/documents/Finalprogram-ASSEMBLY2026.pdf#page=181">46th COSPAR Scientific Assembly, 2026</a> · PEDAS.1-0040-26</p>
-        </div>
-        <span class="pub-status">Presentation</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">26.</span>
-        <div class="pub-main">
-          <h3>Near-Space Technology Demonstration for Low Earth Orbit (LEO) Space Situational Awareness</h3>
-          <p class="authors">Alli, R., <span class="me">Suthakar, V.</span>, Dobrzanki, D., Lee, R.S.K.</p>
-          <p class="venue">Canadian CubeSat Conference 2026</p>
-        </div>
-        <span class="pub-status">Poster</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">27.</span>
-        <div class="pub-main">
-          <h3>Stratospheric Balloon-Based Observation of Resident Space Objects for Enhanced Space Situational Awareness</h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Sanvido, A.A., Lee, R.S.K.</p>
-          <p class="venue">CASI ASTRO, 2024</p>
-        </div>
-        <span class="pub-status">Presentation</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">28.</span>
-        <div class="pub-main">
-          <h3><a href="https://digitalcommons.usu.edu/smallsat/2024/all2024/144/">Lessons Learned From Technology Demonstration of Space Situational Awareness Satellite</a></h3>
-          <p class="authors">Qashoa, R., Kunalakantha, P., Chianelli, G., <span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
-          <p class="venue">Small Satellite Conference, 2024</p>
-        </div>
-        <span class="pub-status">Conference poster</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">29.</span>
-        <div class="pub-main">
-          <h3><a href="https://lassonde.yorku.ca/tabes/wp-content/uploads/sites/9/2025/03/CREATE-Annual-Conference-2024-Abstract-Book.pdf#page=48">Using Optical Sensors for SSA Detection Analysis on the 3000 Starlink Series</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Lee, R.S.K.</p>
-          <p class="venue">CREATE Annual Conference, 2024</p>
-        </div>
-        <span class="pub-status">Poster presentation</span>
-      </li>
-
-      <li class="pub-item" data-type="conference">
-        <span class="pub-idx">30.</span>
-        <div class="pub-main">
-          <h3><a href="https://lassonde.yorku.ca/research/lassonde-undergraduate-research-2022-researchers">Database Architecture for SSA Ground Systems Server for Optical Data Processing</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span></p>
-          <p class="venue">Lassonde Undergraduate Research Conference, 2022</p>
-        </div>
-        <span class="pub-status">Presentation</span>
-      </li>
-
-      <li class="pub-item" data-type="dataset">
-        <span class="pub-idx">31.</span>
-        <div class="pub-main">
-          <h3><a href="https://zenodo.org/records/21803138">DUSTSWARM: A Calibrated ESA Swarm Star-Tracker Dataset for Space Situational Awareness</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Basi, K., Alli, R., Lee, R.S.K.</p>
-          <p class="venue">Zenodo, 2026</p>
-        </div>
-        <span class="pub-status">Restricted files</span>
-      </li>
-
-      <li class="pub-item" data-type="dataset">
-        <span class="pub-idx">32.</span>
-        <div class="pub-main">
-          <h3><a href="https://doi.org/10.5281/zenodo.25406188">DUSTstreaks: Balloon-borne resident space object streak dataset and detection benchmark</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Ackerley, S., Saini, S., Lee, R.S.K.</p>
-          <p class="venue">Zenodo, version 2, 2026</p>
-          <p><a href="https://vithurshansuthakar.github.io/DUSTstreaks/">Project page</a></p>
-        </div>
-        <span class="pub-status">Open dataset</span>
-      </li>
-
-      <li class="pub-item" data-type="dataset">
-        <span class="pub-idx">33.</span>
-        <div class="pub-main">
-          <h3><a href="https://zenodo.org/records/20255672">DUST: An On-Orbit Star-Tracker Benchmark for RSO Detection and Attitude Estimation</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span>, Kunalakantha, P., Lee, R.S.K., Sohn, G.</p>
-          <p class="venue">Zenodo, version 2, 2026</p>
-          <p><a href="https://vithurshansuthakar.github.io/DUST/">Project page</a></p>
-        </div>
-        <span class="pub-status">Open dataset</span>
-      </li>
-
-      <li class="pub-item" data-type="thesis">
-        <span class="pub-idx">34.</span>
-        <div class="pub-main">
-          <h3><a href="https://yorkspace.library.yorku.ca/items/feb2f834-b59f-4323-b217-0bf616cd6af4">Image Processing for Stratospheric Based Space Situational Awareness (SSA)</a></h3>
-          <p class="authors"><span class="me">Suthakar, V.</span></p>
-          <p class="venue">York University, 2024 · YorkSpace deposit, 2025</p>
-        </div>
-        <span class="pub-status">MSc thesis</span>
-      </li>
-
-    </ul>
   </section>
   <section id="teaching">
     <h2 class="sec-title">Teaching</h2>
-    <p>Course direction, capstone advising and graduate teaching assistantships at York University. <a href="#streaks">Try the streak exercise</a>.</p>
+    <p>York University. <a href="#streaks">Try the satellite streak simulation</a>.</p>
     <ul class="course-list">
-      <li><h3><span class="course-code">ESSE 4360</span> — Payload Design · Course Director</h3>
-        <p>Co-taught the fourth-year course in Fall 2026. <a href="https://github.com/VithurshanSuthakar/esse4360-ai-notebooks">Teaching notebooks</a></p></li>
+      <li><h3><span class="course-code">ESSE 4360</span> — Payload Design <span class="course-role">Course Director</span></h3>
+        <p>Co-taught Fall 2026. <a href="https://github.com/VithurshanSuthakar/esse4360-ai-notebooks">Teaching notebooks</a></p></li>
       <li><h3><span class="course-code">ENG 4000</span> — Engineering Capstone Project Advisor</h3>
         <p>Advised a team building a telescope-based Differential Image Motion Monitor (DIMM) to measure atmospheric seeing. The team placed in the top three at Lassonde Capstone Day and presented at the Canadian Space Agency.</p></li>
       <li><h3><span class="course-code">ESSE 2030</span> — Geophysics and Space Science</h3>
@@ -1596,10 +1160,10 @@
         </div>
       </div>
       <div class="sd-copy">
-        <p><span class="step">01 — Acquire</span>A wide-field sensor stares at the sky. Stars are point sources; anything in orbit moves during the exposure and smears into a faint <strong>streak</strong> — often just a few counts above the noise floor.</p>
-        <p><span class="step">02 — Detect</span>My pipelines separate that streak from thousands of stars, hot pixels, and sensor noise — using matched filtering, multi-frame stacking, and learned detectors.</p>
-        <p><span class="step">03 — Associate</span>The streak's endpoints and timing become an observation, matched against the catalogue to identify the object — or flag one nobody is tracking yet.</p>
-        <p style="font-size:.85rem; color:var(--ink-faint);">This is a simplified simulation of the imagery my detection algorithms process from telescopes, balloon payloads, and star trackers.</p>
+        <p><span class="step">Acquire</span>A moving satellite can appear as a faint streak during an exposure.</p>
+        <p><span class="step">Detect</span>Image processing distinguishes streaks from stars, hot pixels and noise.</p>
+        <p><span class="step">Associate</span>Streak endpoints and timing can support comparison with catalogue observations.</p>
+        <p style="font-size:.85rem; color:var(--ink-faint);">Illustrative simulation; not an actual observation or detector result.</p>
       </div>
     </div>
 
@@ -1640,16 +1204,16 @@
 
     <div class="feature-block">
       <div>
-        <div class="stat">2,000+</div>
-        <div class="stat-label">Attendees engaged</div>
+        <div class="stat">2023</div>
+        <div class="stat-label">Ontario Science Centre</div>
       </div>
       <div>
-        <h3>Space Situational Awareness and Us — Ontario Science Centre, 2023</h3>
-        <p>Designed and presented SSA outreach sessions for over 2,000 attendees, engaging children and parents through interactive education. Led an audience-driven payload initiative collecting and engraving messages for a near-space launch as part of the "Satellites &amp; You" program.</p>
+        <h3>Space Situational Awareness and Us</h3>
+        <p>Designed and presented interactive SSA sessions for over 2,000 attendees and collected messages for engraving on a near-space payload.</p>
       </div>
     </div>
 
-    <figure class="figure">
+    <figure class="figure message-plate">
       <img loading="lazy" decoding="async" width="2000" height="2077" src="assets/signatures.jpg" alt="A dense grid of handwritten notes, drawings, and signatures submitted by Ontario Science Centre visitors for a near-space payload">
       <figcaption>
         Messages collected from visitors during "Satellites &amp; You" at the Ontario Science Centre —
@@ -1682,7 +1246,7 @@
 
     <div class="feature-block">
       <div>
-        <div class="stat">01/26</div>
+        <div class="stat">Jan 2026</div>
         <div class="stat-label">Guest seminar</div>
       </div>
       <div>
@@ -1693,12 +1257,12 @@
 
     <div class="feature-block">
       <div>
-        <div class="stat">10/25</div>
+        <div class="stat">Oct 2025</div>
         <div class="stat-label">Invited talk</div>
       </div>
       <div>
         <h3>Stratospheric Based Space Situational Awareness</h3>
-        <p>York AICO TeleTube, York University · October 31, 2025</p>
+        <p>York AICO TeleTube, York University, October 31, 2025</p>
         <p><a href="https://www.youtube.com/watch?v=k1ntpUxbOgM&amp;t=240s">Watch on YouTube from 4:00</a></p>
         <iframe class="recording" src="https://www.youtube-nocookie.com/embed/k1ntpUxbOgM?start=240" id="york-aico-talk" title="York AICO TeleTube invited talk from 4:00" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
       </div>
@@ -1706,7 +1270,7 @@
 
     <div class="feature-block">
       <div>
-        <div class="stat">'23</div>
+        <div class="stat">2023</div>
         <div class="stat-label">Gallery exhibit</div>
       </div>
       <div>
@@ -1717,8 +1281,8 @@
 
     <div class="feature-block">
       <div>
-        <div class="stat">'22–</div>
-        <div class="stat-label">Ongoing</div>
+        <div class="stat">Since 2022</div>
+        <div class="stat-label">Schools and camps</div>
       </div>
       <div>
         <h3>Science Explorations Summer Camp &amp; high schools</h3>
@@ -1726,7 +1290,7 @@
       </div>
     </div>
 
-    <h3 style="font-size:1.05rem; font-weight:600; margin:34px 0 16px; border-top:1px solid var(--rule); padding-top:28px;">Press</h3>
+    <h3 class="subheading">Press</h3>
     <ul class="press-list">
       <li class="press-item">
         <a href="https://lassonde.yorku.ca/lassonde-professor-launches-satellite-research-event-at-the-ontario-science-centre-as-part-of-an-interdisciplinary-project" target="_blank" rel="noopener">Lassonde professor launches satellite research event at the Ontario Science Centre as part of an interdisciplinary project</a>
@@ -1751,7 +1315,8 @@
   <section id="experience">
 
     <h2 class="sec-title">Experience</h2>
-    <p class="sec-intro">My PhD builds on my MSc thesis, <em>Image Processing for Stratospheric-Based Space Situational Awareness</em>. On RSONAR and the REXUS/BEXUS mission SSA Stratospheric, I worked on payload design, sensor integration and image processing.</p>
+    <p class="sec-intro">My PhD builds on my MSc thesis, <em>Image Processing for Stratospheric-Based Space Situational Awareness</em>. On RSONAR and ESA BEXUS, I worked on payload design, sensor integration and image processing.</p>
+    <p id="service" class="service-note"><strong>Graduate student leadership</strong><br>President (2026–2027) and Treasurer, Earth and Space Science Graduate Student Association. Vice President of Outreach (2024–2026).</p>
 
     <div class="post">
       <div class="post-head">
@@ -1842,42 +1407,42 @@
         <h3>International Conference on Space Operations (SpaceOps) 2025 award</h3>
         <span class="org">Canadian Space Agency</span>
       </div>
-      <span class="when">05/2025</span>
+      <span class="when">May 2025</span>
     </div>
     <div class="award-item">
       <div>
         <h3>CUPE Masters Bursary Fund</h3>
-        <span class="org">Awarded twice</span>
+
       </div>
-      <span class="when">07/2023, 04/2025</span>
+      <span class="when">Jul 2023, Apr 2025</span>
     </div>
     <div class="award-item">
       <div>
         <h3>NSERC CREATE — Microsystems Technologies &amp; Application (MTA)</h3>
         <span class="org">Design, fabrication, and testing of an integrated microsystem</span>
       </div>
-      <span class="when">09/2023</span>
+      <span class="when">Sep 2023</span>
     </div>
     <div class="award-item">
       <div>
         <h3>NSERC CREATE — Microsystems Technologies &amp; Application (MTA)</h3>
         <span class="org">Optimal photolithography mask production parameters, RP325+LXT / Hope–Carnfeldt EG 750</span>
       </div>
-      <span class="when">09/2022</span>
+      <span class="when">Sep 2022</span>
     </div>
     <div class="award-item">
       <div>
         <h3>Research at York</h3>
         <span class="org">Applied laboratory work at the York Microfabrication Facility</span>
       </div>
-      <span class="when">05/2022</span>
+      <span class="when">May 2022</span>
     </div>
     <div class="award-item">
       <div>
         <h3>Mitacs Accelerate Internship</h3>
         <span class="org">SPACEDUST project, with Magellan Aerospace and C-CORE — awarded twice</span>
       </div>
-      <span class="when">03/2022</span>
+      <span class="when">Mar 2022</span>
     </div>
   </section>
 
@@ -1887,13 +1452,13 @@
 
     <h2 class="sec-title">Contact</h2>
     <p class="sec-intro" style="margin-bottom:0;">
-      If you work with optical observations of satellites or space debris, I’d like to hear from you.
+      For research collaboration and enquiries:
     </p>
     <div class="contact-list">
       <div><span class="contact-label">Email</span><a href="mailto:Vithurs@my.yorku.ca">Vithurs@my.yorku.ca</a></div>
-      <div><span class="contact-label">Scholar</span><a href="https://scholar.google.ca/citations?user=628lIjAAAAAJ&hl=en" target="_blank" rel="noopener">scholar.google.ca/citations?user=628lIjAAAAAJ</a></div>
-      <div><span class="contact-label">LinkedIn</span><a href="https://www.linkedin.com/in/vithurshansuthakar/" target="_blank" rel="noopener">linkedin.com/in/vithurshansuthakar</a></div>
-      <div><span class="contact-label">GitHub</span><a href="https://github.com/VithurshanSuthakar" target="_blank" rel="noopener">github.com/VithurshanSuthakar</a></div>
+      <div><span class="contact-label">Scholar</span><a href="https://scholar.google.ca/citations?user=628lIjAAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
+      <div><span class="contact-label">LinkedIn</span><a href="https://www.linkedin.com/in/vithurshansuthakar/" target="_blank" rel="noopener">LinkedIn profile</a></div>
+      <div><span class="contact-label">GitHub</span><a href="https://github.com/VithurshanSuthakar" target="_blank" rel="noopener">GitHub profile</a></div>
     </div>
     </div>
   </section>
@@ -1906,130 +1471,35 @@
   <a class="top" href="#top">Back to top ↑</a>
 </footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
   <button class="lightbox-close" id="lightbox-close">Close ✕</button>
   <figure>
     <img id="lightbox-img" referrerpolicy="no-referrer" alt="">
     <figcaption id="lightbox-cap"></figcaption>
   </figure>
-</div>
-
-<button class="fab-top" id="fab-top" aria-label="Back to top">↑</button>
+</dialog>
 
 <script src="assets/vendor/satellite.min.js"></script>
 <script>
   (function(){
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ---- Publication filter (with live counts) ---- */
-    const buttons = document.querySelectorAll('.pub-filter button');
-    const items = document.querySelectorAll('.pub-item');
-    buttons.forEach(btn=>{
-      const f = btn.dataset.filter;
-      const n = (f==='all') ? items.length
-        : document.querySelectorAll('.pub-item[data-type="'+f+'"]').length;
-      const c = document.createElement('span');
-      c.className = 'count'; c.textContent = '('+n+')';
-      btn.appendChild(c);
-      btn.setAttribute('aria-pressed', btn.classList.contains('active'));
-      btn.addEventListener('click', ()=>{
-        buttons.forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
-        btn.classList.add('active');
-        btn.setAttribute('aria-pressed','true');
-        items.forEach(item=>{
-          item.style.display = (f==='all' || item.dataset.type===f) ? '' : 'none';
-        });
-      });
+    // Remote images can be blocked by their host; preserve the source link.
+    document.querySelectorAll('.gallery img[src^="https:"], .gt-photo img[src^="https:"]').forEach(img=>{
+      const showFallback=()=>{
+        if(img.hidden) return;
+        img.hidden=true;
+        const link=document.createElement('a');
+        link.className='image-fallback';
+        link.href=img.src;
+        link.target='_blank';
+        link.rel='noopener';
+        link.textContent='View source photo';
+        img.after(link);
+      };
+      img.addEventListener('error',showFallback,{once:true});
+      if(img.complete && !img.naturalWidth) showFallback();
     });
-
-    /* ---- Mobile menu ---- */
-    const menuBtn = document.getElementById('menu-btn');
-    const nav = document.getElementById('site-nav');
-    if(menuBtn && nav){
-      menuBtn.addEventListener('click', ()=>{
-        const open = nav.classList.toggle('open');
-        menuBtn.setAttribute('aria-expanded', open);
-        menuBtn.textContent = open ? 'Close' : 'Menu';
-      });
-      nav.querySelectorAll('a').forEach(a=>{
-        a.addEventListener('click', ()=>{
-          nav.classList.remove('open');
-          menuBtn.setAttribute('aria-expanded','false');
-          menuBtn.textContent = 'Menu';
-        });
-      });
-    }
-
-    /* ---- Scroll reveals ---- */
-    const revealTargets = document.querySelectorAll(
-      'section .post, section .pub-item, section .course, section .feature-block, ' +
-      'section .award-item, section .press-item, .figure, .foci .wrap > div'
-    );
-    revealTargets.forEach(el=>el.classList.add('reveal'));
-    if('IntersectionObserver' in window && !reduceMotion){
-      const io = new IntersectionObserver((entries)=>{
-        entries.forEach(e=>{
-          if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { rootMargin:'0px 0px -8% 0px', threshold:0.05 });
-      revealTargets.forEach(el=>io.observe(el));
-    } else {
-      revealTargets.forEach(el=>el.classList.add('in'));
-    }
-
-    /* ---- Sticky scrollspy nav ---- */
-    const spy = document.getElementById('spy');
-    const spyLinks = spy ? Array.from(spy.querySelectorAll('a')) : [];
-    const sections = spyLinks
-      .map(a=>document.querySelector(a.getAttribute('href')))
-      .filter(Boolean);
-    const hero = document.querySelector('.hero');
-
-    function setCurrent(){
-      const y = window.scrollY;
-      if(spy && hero){ spy.classList.toggle('show', y > hero.offsetHeight); }
-      let active = null;
-      sections.forEach(sec=>{
-        if(sec.getBoundingClientRect().top <= 110) active = sec.id;
-      });
-      spyLinks.forEach(a=>{
-        a.classList.toggle('current', a.getAttribute('href') === '#'+active);
-      });
-      const fab = document.getElementById('fab-top');
-      if(fab) fab.classList.toggle('show', y > 900);
-    }
-    window.addEventListener('scroll', setCurrent, { passive:true });
-    setCurrent();
-
-    const fab = document.getElementById('fab-top');
-    if(fab) fab.addEventListener('click', ()=>{
-      window.scrollTo({ top:0, behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
-
-    /* ---- Stat counter (numeric stats only) ---- */
-    const stats = document.querySelectorAll('.feature-block .stat');
-    stats.forEach(el=>{
-      const raw = el.textContent.trim();
-      const m = raw.match(/^([\d,]+)(\+?)$/);
-      if(!m || reduceMotion) return;
-      const target = parseInt(m[1].replace(/,/g,''),10);
-      const suffix = m[2];
-      const io = new IntersectionObserver((entries)=>{
-        entries.forEach(e=>{
-          if(!e.isIntersecting) return;
-          io.disconnect();
-          const t0 = performance.now(), dur = 1400;
-          (function tick(t){
-            const p = Math.min((t - t0)/dur, 1);
-            const eased = 1 - Math.pow(1-p, 3);
-            el.textContent = Math.round(target*eased).toLocaleString('en-CA') + (p===1 ? suffix : '');
-            if(p < 1) requestAnimationFrame(tick);
-          })(t0);
-        });
-      }, { threshold:0.4 });
-      io.observe(el);
-    });
-
     /* ---- Lightbox for photos ---- */
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
@@ -2043,14 +1513,14 @@
       fig.classList.add('zoomable');
       img.setAttribute('tabindex','0');
       img.setAttribute('role','button');
-      img.setAttribute('aria-label','Enlarge photo');
+      img.setAttribute('aria-label','Enlarge photo: ' + img.alt);
       const open = ()=>{
         lastFocus = document.activeElement;
         lbImg.src = img.src;
         lbImg.alt = img.alt;
         const cap = fig.querySelector('figcaption');
         lbCap.textContent = cap ? cap.textContent.trim() : '';
-        lb.classList.add('open');
+        lb.showModal();
         document.body.style.overflow = 'hidden';
         lbClose.focus();
       };
@@ -2060,40 +1530,23 @@
       });
     });
     function closeLb(){
-      lb.classList.remove('open');
-      lbImg.src = '';
-      document.body.style.overflow = '';
-      if(lastFocus) lastFocus.focus();
+      lb.close();
     }
     if(lb){
       lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('keydown', e=>{
+        if(e.key==='Tab'){e.preventDefault();lbClose.focus();}
+        if(e.key==='Escape'){e.preventDefault();closeLb();}
+      });
       lb.addEventListener('click', e=>{ if(e.target === lb) closeLb(); });
-      document.addEventListener('keydown', e=>{
-        if(e.key==='Escape' && lb.classList.contains('open')) closeLb();
+      lb.addEventListener('close', ()=>{
+        lbImg.removeAttribute('src');
+        document.body.style.overflow = '';
+        if(lastFocus) lastFocus.focus();
       });
     }
 
     /* ---- Space-Track scoreboard (data/spacetrack.json, refreshed by GitHub Action) ---- */
-    function animateNum(el, target){
-      if(reduceMotion || !('IntersectionObserver' in window)){
-        el.textContent = target.toLocaleString('en-CA'); return;
-      }
-      const io = new IntersectionObserver((entries)=>{
-        entries.forEach(e=>{
-          if(!e.isIntersecting) return;
-          io.disconnect();
-          const t0 = performance.now(), dur = 1200;
-          (function tick(t){
-            const p = Math.min((t - t0)/dur, 1);
-            const eased = 1 - Math.pow(1-p, 3);
-            el.textContent = Math.round(target*eased).toLocaleString('en-CA');
-            if(p < 1) requestAnimationFrame(tick);
-          })(t0);
-        });
-      }, { threshold:0.4 });
-      io.observe(el);
-    }
-
     const stNums = document.querySelectorAll('.st-num');
     // Keep the dated fallback until the request returns.
     // Then try to refresh from the JSON the Action keeps current
@@ -2104,7 +1557,7 @@
         if(d.scoreboard){
           stNums.forEach(el=>{
             const v = d.scoreboard[el.dataset.key];
-            if(typeof v === 'number') animateNum(el, v);
+            if(typeof v === 'number') el.textContent = v.toLocaleString('en-CA');
           });
         }
       })
@@ -2150,7 +1603,7 @@
         fetch('data/tles.json', { cache:'no-store' })
           .then(r=>{ if(!r.ok) throw 0; return r.json(); })
           .then(init)
-          .catch(()=>fail('Orbital elements could not load. If opening a downloaded copy, serve it over HTTP.'));
+          .catch(()=>fail('Satellite data could not load. Reload the page to try again.'));
       }
 
       function init(data){
@@ -2164,7 +1617,7 @@
             objs.push({ ...o, rec });
           }catch(e){}
         });
-        if(!objs.length){ fail('No propagatable elements in data file.'); return; }
+        if(!objs.length){ fail('No current satellite data is available.'); return; }
 
         const colors = {39265:'#ffcc66',39452:'#71dfff',39451:'#c3acff',39453:'#ff928f',39089:'#78edac'};
         const legend = document.getElementById('gt-legend');
@@ -2295,7 +1748,7 @@
         }
         if(data.updated){
           document.getElementById('gt-note').textContent =
-            'TLE source: CelesTrak · elements updated '+data.updated+' · propagation: satellite.js (SGP4), running in your browser.';
+            'Source: CelesTrak orbital elements, updated '+data.updated+' (SGP4 estimates).';
         }
         select(objs[0]);
         update();
@@ -2377,26 +1830,26 @@
         if(phase==='expose'){
           drawBase();
           drawStreak(Math.min(t/4.5, 1));
-          status.textContent = 'Exposing — object drifting through field ('+Math.min(t/4.5*100,100).toFixed(0)+'%)';
+          status.textContent = 'Simulating exposure…';
           if(t>4.5){ phase='scan'; t0=ts; }
         } else if(phase==='scan'){
           drawBase(); drawStreak(1);
           const x = (t/1.1)*W;
           ctx.strokeStyle = 'rgba(79,128,181,.65)'; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke();
-          status.textContent = 'Running detection…';
+          status.textContent = 'Simulating detection…';
           if(t>1.1){ phase='lock'; t0=ts; }
         } else {
           drawBase(); drawStreak(1); drawBox();
-          status.textContent = 'Detection — streak endpoints extracted, ready for catalogue association';
-          if(t>4){ newScene(); phase='expose'; t0=ts; }
+          status.textContent = 'Simulated streak detected';
+          return;
         }
         raf = requestAnimationFrame(loop);
       }
 
       function staticFrame(){
         drawBase(); drawStreak(1); drawBox();
-        status.textContent = 'Detection — streak endpoints extracted (animation off: reduced motion)';
+        status.textContent = 'Simulated streak detected';
       }
 
       function run(){
@@ -2406,7 +1859,7 @@
         else { phase='expose'; raf = requestAnimationFrame(loop); }
       }
       document.getElementById('sd-replay').addEventListener('click', run);
-      run();
+      newScene(); staticFrame();
     })();
 
     /* ================= POPULATION TIMELINE ================= */
@@ -2463,12 +1916,7 @@
         t.textContent = yr;
       });
 
-      // gradient (navy transitions to blue as congestion accelerates) + reveal clip
       const defs = el('defs',{});
-      const lg = el('linearGradient',{id:'tl-grad',x1:'0',y1:'0',x2:'1',y2:'0'},defs);
-      el('stop',{offset:'0%','stop-color':'#1f2c44'},lg);
-      el('stop',{offset:'78%','stop-color':'#1f2c44'},lg);
-      el('stop',{offset:'100%','stop-color':'#4f80b5'},lg);
       const clip = el('clipPath',{id:'tl-clip'},defs);
       const clipRect = el('rect',{x:0,y:0,width:reduceMotion?W:0,height:H},clip);
 
@@ -2481,62 +1929,21 @@
       });
       dArea += 'L'+x(YR1)+' '+y(0)+'Z';
       el('path',{d:dArea, fill:'rgba(31,44,68,.08)'}, plot);
-      el('path',{d:dLine, fill:'none', stroke:'url(#tl-grad)','stroke-width':2}, plot);
+      el('path',{d:dLine, fill:'none', stroke:'#34669a','stroke-width':2}, plot);
 
       // event markers
       const tip = document.getElementById('tl-tip');
       const panel = svg.parentElement;
 
-      // Impact severity: drives glow radius + particle count
-      const SEVERITY = {
-        1957: { level:'low',    glowR:14, particles:0  },
-        1996: { level:'low',    glowR:16, particles:4  },
-        2007: { level:'high',   glowR:32, particles:18 },
-        2009: { level:'high',   glowR:28, particles:14 },
-        2019: { level:'medium', glowR:20, particles:6  },
-        2020: { level:'medium', glowR:18, particles:5  },
-        2021: { level:'high',   glowR:30, particles:16 },
-        2026: { level:'low',    glowR:14, particles:0  },
-      };
-
-      function fireParticles(cx, cy, count, colour){
-        for(let i=0; i<count; i++){
-          const angle = (Math.PI*2/count)*i + (Math.random()-.5)*.4;
-          const dist  = 18 + Math.random()*22;
-          const tx    = cx + Math.cos(angle)*dist;
-          const ty    = cy + Math.sin(angle)*dist;
-          const p = el('circle',{cx, cy, r: 1.2+Math.random()*1.4,
-            fill: colour, opacity:'0.9', class:'tl-particle'});
-          // Animate via WAAPI for fine control
-          p.animate([
-            { transform:`translate(0,0)`,         opacity:0.9 },
-            { transform:`translate(${tx-cx}px,${ty-cy}px)`, opacity:0   }
-          ], { duration: 500+Math.random()*400, easing:'ease-out', fill:'forwards' });
-          // Remove after animation
-          setTimeout(()=>p.remove(), 950);
-        }
-      }
-
       const marks = events.map(([yr,name,desc])=>{
         const cx = x(yr), cy = y(countAt(yr));
         const isToday = yr===YR1;
-        const sev = SEVERITY[yr] || {level:'low', glowR:16, particles:4};
-        const isASAT = sev.level==='high';
+        const isASAT = [2007,2009,2021].includes(yr);
 
         // Animated vertical drop line
         const vline = el('line',{x1:cx,x2:cx,y1:cy,y2:H-M.b,
           stroke: isASAT ? 'rgba(79,128,181,.45)' : 'rgba(79,128,181,.22)',
           'stroke-width': isASAT ? 1.5 : 1, class:'tl-vline'}, plot);
-
-        // Glow halo behind dot
-        const glow = el('circle',{cx, cy, r: sev.glowR,
-          fill: isASAT ? 'rgba(79,128,181,.18)' : isToday ? 'rgba(129,198,188,.15)' : 'rgba(79,128,181,.1)',
-          class:'tl-glow'});
-
-        // Shockwave ring (fires on reveal)
-        const shock = el('circle',{cx, cy, r: isToday?7:5.5,
-          class: isASAT ? 'tl-shockwave tl-shockwave-lg' : 'tl-shockwave'});
-        const shock2 = isASAT ? el('circle',{cx, cy, r:5.5, class:'tl-shockwave'}) : null;
 
         // Main dot
         const dot = el('circle',{cx, cy,
@@ -2547,7 +1954,7 @@
         if(!reduceMotion) dot.classList.add('off');
         if(isToday) dot.classList.add('tl-today');
 
-        const m = {yr,name,desc,dot,cx,cy,shock,shock2,glow,vline,sev,revealed:false};
+        const m = {yr,name,desc,dot,cx,cy,vline,revealed:false};
         dot.setAttribute('aria-label', name+': '+desc);
 
         function show(){
@@ -2555,7 +1962,7 @@
           tip.classList.add('on');
           const r = panel.getBoundingClientRect(), rs = svg.getBoundingClientRect();
           const px = (rs.left-r.left) + cx/W*rs.width, py = (rs.top-r.top) + cy/H*rs.height;
-          tip.style.left = Math.min(px+12, r.width-240)+'px';
+          tip.style.left = Math.max(8,Math.min(px+12, r.width-tip.offsetWidth-8))+'px';
           tip.style.top  = Math.max(py-10, 8)+'px';
         }
         dot.addEventListener('mouseenter', show);
@@ -2563,6 +1970,7 @@
         dot.addEventListener('focus', show);
         dot.addEventListener('blur', ()=>tip.classList.remove('on'));
         dot.addEventListener('click', e=>{ e.stopPropagation(); show(); });
+        dot.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); show(); } });
         return m;
       });
 
@@ -2573,18 +1981,6 @@
         m.dot.classList.remove('off');
         // Drop line animates in
         requestAnimationFrame(()=>m.vline.classList.add('on'));
-        // Glow fades in
-        setTimeout(()=>m.glow.classList.add('on'), 80);
-        // Shockwave fires
-        setTimeout(()=>{
-          m.shock.classList.add('fire');
-          if(m.shock2) setTimeout(()=>m.shock2.classList.add('fire'), 140);
-        }, 60);
-        // Particle burst for high-impact events
-        if(m.sev.particles > 0){
-          setTimeout(()=>fireParticles(m.cx, m.cy, m.sev.particles,
-            m.sev.level==='high' ? '#4f80b5' : '#81c6bc'), 80);
-        }
       }
       document.addEventListener('click', ()=>tip.classList.remove('on'));
 
@@ -2597,12 +1993,14 @@
       const cEl = document.getElementById('tl-count');
       const yEl = document.getElementById('tl-yr');
       const fEl = document.getElementById('tl-flash');
+      const yearInput = document.getElementById('tl-year');
       let todayCount = 50800;
-      const IDLE = 'Drag across the chart to travel through time';
+      const IDLE = 'Select a year on the chart';
       function setReadout(yr){
         const n = yr>=YR1 ? todayCount : countAt(yr);
         cEl.textContent = Math.round(n).toLocaleString('en-CA');
         yEl.textContent = Math.round(yr);
+        yearInput.value = Math.round(yr);
       }
 
       // ---- replay animation ----
@@ -2615,9 +2013,6 @@
           m.dot.classList.add('off');
           m.revealed = false;
           m.vline.classList.remove('on');
-          m.glow.classList.remove('on');
-          m.shock.classList.remove('fire');
-          if(m.shock2) m.shock2.classList.remove('fire');
         });
         let start;
         const DUR = 5000;
@@ -2644,7 +2039,6 @@
         marks.forEach(m=>{
           m.dot.classList.remove('off');
           m.vline.classList.add('on');
-          m.glow.classList.add('on');
           m.revealed = true;
         });
         setReadout(YR1);
@@ -2652,19 +2046,17 @@
       }
       document.getElementById('tl-replay').addEventListener('click', play);
 
-      // autoplay once on scroll into view
-      if(!reduceMotion && 'IntersectionObserver' in window){
-        const io = new IntersectionObserver(es=>{
-          es.forEach(e=>{
-            if(e.isIntersecting && !played && !playing){ io.disconnect(); play(); }
-          });
-        }, { threshold:.45 });
-        io.observe(svg);
-      } else {
-        finishInstant();
-      }
+      finishInstant();
       setReadout(YR1);
 
+      yearInput.addEventListener('input',()=>{
+        cancelAnimationFrame(rafId);
+        const yr=Number(yearInput.value); finishInstant();
+        const cx=x(yr),cy=y(countAt(yr));
+        cLine.setAttribute('x1',cx);cLine.setAttribute('x2',cx);
+        cDot.setAttribute('cx',cx);cDot.setAttribute('cy',cy);
+        cross.classList.add('on');setReadout(yr);
+      });
       // ---- scrubbing ----
       function scrub(e){
         if(playing) return;
@@ -2694,20 +2086,15 @@
           if(typeof t === 'number' && t > 0){
             todayCount = t;
             data[data.length-1][1] = Math.min(t, NMAX);
-            if(!playing) setReadout(YR1);
+            if(!playing) setReadout(Number(yearInput.value));
           }
         }).catch(()=>{});
     })();
 
-    /* ---- Pause SVG orbit animation if reduced motion ---- */
-    if(reduceMotion){
-      const svg = document.querySelector('.hero-art svg');
-      if(svg && svg.pauseAnimations) svg.pauseAnimations();
-    }
   })();
 
 </script>
 
-<script src="assets/navigation.js?v=15"></script>
+<script src="assets/navigation.js?v=16"></script>
 </body>
 </html>
