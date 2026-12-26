@@ -15,24 +15,6 @@ Static site with no build step. `index.html` contains the content and demos, wit
 └── LICENSE
 ```
 
-## Deploying to GitHub Pages
-
-1. Create a repository named exactly `<your-username>.github.io` (for a user site at the root URL). For this account: `VithurshanSuthakar.github.io`.
-2. Push the contents of this folder to the `main` branch:
-
-   ```bash
-   cd path/to/this/folder
-   git init
-   git add .
-   git commit -m "Initial site"
-   git branch -M main
-   git remote add origin git@github.com:VithurshanSuthakar/VithurshanSuthakar.github.io.git
-   git push -u origin main
-   ```
-
-3. In the repo: **Settings → Pages → Source: Deploy from a branch → main / (root)**. For `<username>.github.io` repos this is usually enabled automatically.
-4. The site goes live at `https://vithurshansuthakar.github.io/` within a minute or two.
-
 ## Updating content
 
 Everything lives in `index.html`:
