@@ -47,7 +47,7 @@ button,select,summary { font:inherit; }
 .work-links { display:flex; flex-wrap:wrap; gap:var(--s2) var(--s4); margin-top:var(--s2); font-size:.9rem; }
 .work-text-only { display:block; }
 .video-detail { grid-column:1/-1; }
-.video-detail summary { cursor:pointer; font-weight:600; color:var(--navy); padding-block:var(--s2); }
+.video-detail summary,.teaching-detail summary { cursor:pointer; font-weight:600; color:var(--navy); padding-block:var(--s2); }
 .video-detail p { color:var(--ink-soft); font-size:.9rem; }
 .video-detail .recording { max-width:760px!important; margin-block:var(--s3); }
 section:not(.research) { padding-block:var(--s6); border-bottom:1px solid var(--rule); }
@@ -77,6 +77,8 @@ section:not(.research) { padding-block:var(--s6); border-bottom:1px solid var(--
 .linked-row:hover { background:var(--paper-2); }
 .linked-row:focus-within { background:var(--paper-2); }
 .course-list { max-width:none; }
+.teaching-detail { margin-top:var(--s3); }
+.teaching-detail .course-list { margin-top:var(--s2); }
 .course-role { display:inline-block; margin-left:var(--s2); font-size:.88rem; color:var(--ink-faint); font-weight:500; }
 .course-list p { font-size:.95rem; color:var(--ink-soft); }
 .service-note { margin:var(--s4) 0; color:var(--ink-soft); font-size:.95rem; }

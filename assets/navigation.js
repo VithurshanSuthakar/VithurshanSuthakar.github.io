@@ -18,11 +18,11 @@
   const filters = document.querySelector('.pub-filter');
   const list = document.getElementById('pub-list');
   const items = [...list.querySelectorAll('.pub-item')];
-  const recent = items.filter(item => item.dataset.type === 'journal').slice(0, 3);
+  const featured = items.filter(item => item.dataset.featured).sort((a,b)=>Number(a.dataset.featured)-Number(b.dataset.featured));
   const preview = document.createElement('button');
   preview.type = 'button';
-  preview.dataset.filter = 'recent';
-  preview.textContent = 'Recent articles';
+  preview.dataset.filter = 'selected';
+  preview.textContent = 'Selected papers';
   filters.prepend(preview);
   const buttons = [...filters.querySelectorAll('button')];
   const valid = new Set(buttons.map(b => b.dataset.filter));
@@ -44,29 +44,34 @@
   expand.textContent = 'Show all ' + items.length + ' entries';
   expand.setAttribute('aria-controls',list.id);
   list.after(expand);
-  let current = 'recent';
+  let current = 'selected';
 
   function apply(filter, store = false) {
-    current = valid.has(filter) ? filter : 'recent';
+    current = valid.has(filter) ? filter : 'selected';
     buttons.forEach(b => {
       const active = b.dataset.filter === current;
       b.classList.toggle('active',active);
       b.setAttribute('aria-pressed',String(active));
     });
-    items.forEach(item => {
-      item.hidden = !(current === 'all' || (current === 'recent' ? recent.includes(item) : item.dataset.type === current));
+    const order = current === 'selected' ? [...featured, ...items.filter(item=>!featured.includes(item))] : items;
+    order.forEach((item,index) => {
+      const at = list.children[index];
+      if (at !== item) list.insertBefore(item, at || null);
     });
-    expand.hidden = current !== 'recent';
+    items.forEach(item => {
+      item.hidden = !(current === 'all' || (current === 'selected' ? featured.includes(item) : item.dataset.type === current));
+    });
+    expand.hidden = current !== 'selected';
     select.value = current;
     if (store) {
       const url = new URL(location.href);
-      if (current === 'recent') url.searchParams.delete('publications');
+      if (current === 'selected') url.searchParams.delete('publications');
       else url.searchParams.set('publications',current);
       url.hash = 'publications';
       if (url.href !== location.href) history.pushState(null,'',url);
     }
   }
-  const read = () => apply(new URLSearchParams(location.search).get('publications') || 'recent');
+  const read = () => apply(new URLSearchParams(location.search).get('publications') || 'selected');
   filters.addEventListener('click', e => {
     const b = e.target.closest('button[data-filter]');
     if (b) apply(b.dataset.filter,true);
@@ -74,7 +79,7 @@
   select.addEventListener('change',()=>apply(select.value,true));
   expand.addEventListener('click', () => {
     apply('all',true);
-    const next = items.find(item => !recent.includes(item));
+    const next = items.find(item => !featured.includes(item));
     if(next) {
       next.tabIndex = -1;
       next.focus({preventScroll:true});
@@ -104,6 +109,16 @@
   });
   window.addEventListener('hashchange', () => revealTarget(location.hash));
   revealTarget(location.hash);
+
+  const teachingDetail = document.getElementById('teaching-assistantships');
+  let teachingWasOpen = false;
+  if (teachingDetail) {
+    window.addEventListener('beforeprint',()=>{
+      teachingWasOpen = teachingDetail.open;
+      teachingDetail.open = true;
+    });
+    window.addEventListener('afterprint',()=>{ teachingDetail.open = teachingWasOpen; });
+  }
 
   // Keep the DUST player out of view until the disclosure is opened.
   const videoDetail = document.getElementById('selected-video');

@@ -334,7 +334,7 @@
   .recording { display:block; width:100%; max-width:560px; min-height:200px; aspect-ratio:16/9; border:0; margin:12px 0; background:#111; }
   @media print { .recording { display:none; } }
 </style>
-<link rel="stylesheet" href="assets/research.css?v=13">
+<link rel="stylesheet" href="assets/research.css?v=14">
 </head>
 <body>
 
@@ -413,7 +413,11 @@
       <p class="work-links"><a href="https://doi.org/10.3390/s26010179">Paper</a></p>
     </div>
   </article>
-  <article class="work work-text-only">
+  <article class="work">
+    <figure>
+      <img src="assets/duststreaks-annotations.webp" alt="Two real stacked balloon images with manually annotated satellite streaks outlined in cyan" width="1108" height="551" loading="lazy" decoding="async">
+      <figcaption>Ground-truth annotations from the <a href="https://vithurshansuthakar.github.io/DUSTstreaks/images/qualitative.png">DUSTstreaks comparison figure</a> (groups IV and V).</figcaption>
+    </figure>
     <div class="work-text">
       <p class="work-venue">Preprint and dataset, 2026</p>
       <h3>DUSTstreaks: Detecting satellite and debris streaks from a balloon</h3>
@@ -442,7 +446,7 @@
 
     <ul class="pub-list" id="pub-list">
 
-      <li class="pub-item journal-paper" data-type="journal">
+      <li class="pub-item journal-paper" data-type="journal" data-featured="4">
         <figure class="journal-figure">
           <a href="https://www.janss.kr/journal/jass/jass-43-4/gif/jass-43-4-181-g1.gif" target="_blank" rel="noopener" aria-label="Open Figure 1: Timeline of space-based SSA missions"><img src="assets/journal/jass-review.gif" alt="Timeline of space-based space situational awareness missions by monitoring regime" width="2009" height="576" loading="lazy" decoding="async"></a>
           <figcaption>Fig. 1 · Timeline of space-based SSA missions (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)</figcaption>
@@ -481,7 +485,7 @@
         </div>
       </li>
 
-      <li class="pub-item journal-paper" data-type="journal">
+      <li class="pub-item journal-paper" data-type="journal" data-featured="1">
         <figure class="journal-figure">
           <a href="assets/journal/dust.webp" target="_blank" rel="noopener" aria-label="Open Figure 3: Ground tracks and plate-solved sky coverage"><img src="assets/journal/dust.webp" alt="Ground tracks and plate-solved sky coverage" width="960" height="807" loading="lazy" decoding="async"></a>
           <figcaption>Fig. 3 · Ground tracks and plate-solved sky coverage</figcaption>
@@ -521,7 +525,7 @@
         </div>
       </li>
 
-      <li class="pub-item journal-paper" data-type="journal">
+      <li class="pub-item journal-paper" data-type="journal" data-featured="2">
         <figure class="journal-figure">
           <a href="assets/journal/rsonar.webp" target="_blank" rel="noopener" aria-label="Open Figure 8: Single-exposure and stacked RSONAR detections"><img src="assets/journal/rsonar.webp" alt="Single-exposure and stacked RSONAR detections" width="960" height="511" loading="lazy" decoding="async"></a>
           <figcaption>Fig. 8 · Single-exposure and stacked RSONAR detections</figcaption>
@@ -561,7 +565,7 @@
         </div>
       </li>
 
-      <li class="pub-item journal-paper" data-type="journal">
+      <li class="pub-item journal-paper" data-type="journal" data-featured="3">
         <figure class="journal-figure">
           <a href="assets/journal/comparison.webp" target="_blank" rel="noopener" aria-label="Open Figure 4: Median-frame differencing on star-field imagery"><img src="assets/journal/comparison.webp" alt="Median-frame differencing on star-field imagery" width="960" height="339" loading="lazy" decoding="async"></a>
           <figcaption>Fig. 4 · Median-frame differencing on star-field imagery</figcaption>
@@ -786,13 +790,17 @@
   </section>
   <section id="teaching">
     <h2 class="sec-title">Teaching</h2>
-    <ul class="course-list">
+    <ul class="course-list teaching-featured">
       <li><h3><span class="course-code">ESSE 4360</span> — Payload Design <span class="course-role">Course Director</span></h3>
         <p>Co-taught Fall 2026. <a href="https://github.com/VithurshanSuthakar/esse4360-ai-notebooks">Teaching notebooks</a></p></li>
       <li><h3><span class="course-code">ENG 4000</span> — Engineering Capstone Project Advisor</h3>
         <p>Advised a team building a telescope-based Differential Image Motion Monitor (DIMM) to measure atmospheric seeing. The team placed in the top three at Lassonde Capstone Day and presented at the Canadian Space Agency.</p></li>
       <li><h3><span class="course-code">ESSE 2030</span> — Geophysics and Space Science</h3>
         <p>Designed a lab on measuring distance with FMCW radar and wrote the lab manual.</p></li>
+    </ul>
+    <details class="teaching-detail" id="teaching-assistantships">
+      <summary>Other teaching assistantships (10)</summary>
+      <ul class="course-list">
       <li><h3><span class="course-code">NATS 1745</span> — Astronomy / History of Astronomy</h3>
         <p>Graded astronomy research projects, quizzes and tests.</p></li>
       <li><h3><span class="course-code">NATS 1570</span> — Exploring the Solar System</h3>
@@ -813,7 +821,8 @@
         <p>Supported discussions on timekeeping, relativity and cosmic time.</p></li>
       <li><h3><span class="course-code">ENG 3000</span> — Professional Engineering Practice</h3>
         <p>Graded engineering ethics and law case studies and reviewed assessments one-on-one with students.</p></li>
-    </ul>
+      </ul>
+    </details>
   </section>
 
   <section id="outreach">
@@ -1168,6 +1177,6 @@
 
 </script>
 
-<script src="assets/navigation.js?v=17"></script>
+<script src="assets/navigation.js?v=18"></script>
 </body>
 </html>

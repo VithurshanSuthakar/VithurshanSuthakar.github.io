@@ -46,7 +46,7 @@ Everything lives in `index.html`:
 ## Notes
 
 - Social-preview (`og:`) and canonical URLs in `<head>` point to `https://vithurshansuthakar.github.io/` — update if you ever attach a custom domain (also add a `CNAME` file containing the domain).
-- The photo viewer uses a native dialog. The DUST research video is inside a closed-by-default disclosure and does not autoplay. Publication filters restore from the URL (for example, `?publications=journal#publications`).
+- The photo viewer uses a native dialog. The DUST research video is inside a closed-by-default disclosure and does not autoplay. The selected-publications view highlights four published first-author journal papers; all other publication filters retain the original order and restore from the URL (for example, `?publications=journal#publications`). The teaching disclosure keeps the remaining ten teaching assistantships accessible.
 - The page has a print stylesheet, so **Ctrl/Cmd-P** produces a clean CV-style printout.
 
 ## Archived interactive examples
@@ -54,6 +54,8 @@ Everything lives in `index.html`:
 The ground-track map, orbital population chart and streak exercise were removed from the public portfolio to keep the focus on research. Their previous implementation remains available in Git history. The existing orbital data files, vendor dependency, fetch scripts and scheduled GitHub workflow are retained unchanged; they are no longer loaded by the homepage.
 
 ## Journal figure sources and licenses
+
+- DUSTstreaks featured image: ground-truth panels from groups IV and V in the [project qualitative comparison figure](https://vithurshansuthakar.github.io/DUSTstreaks/images/qualitative.png), cropped side-by-side without changing the underlying annotations.
 
 - [Recent Advances in Space-Based Space Situational Awareness (SB-SSA): A Review](https://doi.org/10.5140/JASS.2026.43.4.181), [Figure 1](https://www.janss.kr/journal/jass/jass-43-4/gif/jass-43-4-181-g1.gif), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), original GIF served locally so the figure does not depend on a cross-site image request.
 
