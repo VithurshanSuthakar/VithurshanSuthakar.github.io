@@ -164,3 +164,25 @@ footer { padding-block:var(--s5); font-size:.83rem; }
 .profile-links a { white-space:normal; overflow-wrap:anywhere; }
 @media(min-width:961px) { .destinations .menu-primary { display:none; } }
 @media(min-width:541px) { .destinations .menu-contact { display:none; } }
+
+
+/* Science communication: category headings and project-owned media. */
+.communication-group + .communication-group { margin-top:var(--s6); }
+.communication-heading { font:600 1.16rem/1.3 var(--display); color:var(--navy); margin:var(--s4) 0 var(--s1); }
+.communication-item { grid-template-columns:132px minmax(0,1fr); align-items:start; padding-block:var(--s4); }
+.communication-item h4 { font:600 1.05rem/1.45 var(--display); color:var(--navy); margin:0 0 var(--s1); }
+.communication-content > p + p { margin-top:var(--s2); }
+.communication-content .outreach-gallery { margin:var(--s3) 0 0; gap:var(--s3); }
+.outreach-gallery .figure { min-width:0; }
+.outreach-gallery .figure img { aspect-ratio:4/3; object-fit:cover; }
+.outreach-gallery.outreach-paired { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.outreach-gallery.outreach-single { grid-template-columns:minmax(0,360px); }
+.outreach-gallery .message-plate img { width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:white; }
+.communication-video { margin-top:var(--s3); }
+.communication-video summary { cursor:pointer; font-weight:600; color:var(--navy); padding-block:var(--s2); }
+.communication-group .press-list { margin-top:var(--s2); }
+@media(max-width:680px) {
+  .communication-item { grid-template-columns:minmax(0,1fr); gap:var(--s2); }
+  .communication-content .outreach-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .communication-content .outreach-gallery.outreach-single { grid-template-columns:minmax(0,1fr); }
+}
