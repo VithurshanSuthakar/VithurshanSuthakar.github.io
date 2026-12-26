@@ -46,24 +46,12 @@ Everything lives in `index.html`:
 ## Notes
 
 - Social-preview (`og:`) and canonical URLs in `<head>` point to `https://vithurshansuthakar.github.io/` — update if you ever attach a custom domain (also add a `CNAME` file containing the domain).
-- The photo viewer uses a native dialog. The streak simulation and population history animate only on request and respect reduced-motion settings. Publication filters restore from the URL (for example, `?publications=journal#publications`).
+- The photo viewer uses a native dialog. The DUST research video is inside a closed-by-default disclosure and does not autoplay. Publication filters restore from the URL (for example, `?publications=journal#publications`).
 - The page has a print stylesheet, so **Ctrl/Cmd-P** produces a clean CV-style printout.
 
-## Live Space-Track scoreboard
+## Archived interactive examples
 
-The "orbital environment" strip reads from `data/spacetrack.json`, refreshed daily from the **Space-Track.org authenticated API** (the `boxscore` class, whose `COUNTRY=ALL` row holds the global totals shown on the public scoreboard).
-
-- Credentials live in two repository secrets, **`SPACETRACK_USER`** and **`SPACETRACK_PASS`** (Settings → Secrets and variables → Actions). The workflow passes them to `scripts/fetch_spacetrack.py` as environment variables; they never appear in the committed files.
-- The four published figures map from the API as: `active_payloads = ORBITAL_PAYLOAD_COUNT`, `debris = ORBITAL_DEBRIS_COUNT`, `total = ORBITAL_TOTAL_COUNT`, and `analyst_objects = total − payloads − debris` (matching the public page's "Analyst Objects").
-- **Failure is non-fatal by design.** If credentials are missing/rejected or Space-Track is unreachable, the script logs the reason, leaves the existing JSON untouched, and exits 0 — so the workflow stays green and the site keeps showing the last good snapshot. Run with `STRICT=1` locally if you want a hard failure while debugging: `STRICT=1 python scripts/fetch_spacetrack.py`.
-
-## Live SSA section
-
-The portfolio contains three interactive demonstrations:
-
-- **Live ground tracks** — `data/tles.json` (refreshed daily by the same workflow, from CelesTrak) propagated client-side with SGP4 via a vendored copy of [satellite.js](https://github.com/shashwatak/satellite-js) v5 (`assets/vendor/satellite.min.js`, MIT). The map shows CASSIOPE, Swarm A, B and C, and NEOSSat. To change the object set, edit `TARGETS` in `scripts/fetch_tles.py`.
-- **Streak-detection demo** — pure canvas simulation, no data dependencies.
-- **Population timeline** — approximate historical counts hard-coded in `index.html` (search `POPULATION TIMELINE`); the 2026 readout uses the dated scoreboard snapshot.
+The ground-track map, orbital population chart and streak exercise were removed from the public portfolio to keep the focus on research. Their previous implementation remains available in Git history. The existing orbital data files, vendor dependency, fetch scripts and scheduled GitHub workflow are retained unchanged; they are no longer loaded by the homepage.
 
 ## Journal figure sources and licenses
 

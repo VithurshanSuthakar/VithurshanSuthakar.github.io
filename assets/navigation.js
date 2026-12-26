@@ -105,6 +105,15 @@
   window.addEventListener('hashchange', () => revealTarget(location.hash));
   revealTarget(location.hash);
 
+  // Keep the DUST player out of view until the disclosure is opened.
+  const videoDetail = document.getElementById('selected-video');
+  const video = document.getElementById('dust-demo');
+  if (videoDetail && video) {
+    videoDetail.addEventListener('toggle', () => {
+      if (!videoDetail.open) video.pause();
+    });
+  }
+
   // Rows opt into a primary link for unused whitespace, without intercepting
   // actual links, controls, modifier clicks or a text selection.
   document.querySelectorAll('.pub-item,.press-item').forEach(row => {
