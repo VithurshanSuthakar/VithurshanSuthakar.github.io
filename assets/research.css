@@ -191,3 +191,8 @@ footer { padding-block:var(--s5); font-size:.83rem; }
   .journal-figure figcaption { font-size:.82rem; }
 }
 @media(max-width:540px) { .site-index .nav-contact { display:none; } }
+@media(max-width:680px) {
+  /* SVG typography is in viewBox units; enlarge it as charts scale down. */
+  .tl-axis { font-size:24px; }
+  .gt-label { font-size:20px; letter-spacing:0; }
+}
